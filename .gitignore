@@ -1,12 +1,14 @@
-# Ignore build artifacts, temp files, and extracted game assets
+# Ignore build artifacts, temp files, local SteamCMD configs, and extracted game assets across all mods
 .DS_Store
 Thumbs.db
 *.tmp
 *.bak
 scratch/
-src/bin/
-src/obj/
+**/bin/
+**/obj/
 *.bundle
 tbnpcbagrule.raw.json
 workshop.vdf
+**/workshop.vdf
 .env
+**/.env
