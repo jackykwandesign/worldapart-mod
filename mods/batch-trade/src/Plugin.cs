@@ -36,7 +36,6 @@ namespace BatchTrade
         internal static ConfigEntry<int> CtrlStep;
         internal static ConfigEntry<bool> EnableWindowModifierKeys;
         internal static ConfigEntry<bool> EnableBatchButtons;
-        internal static ConfigEntry<bool> SymmetricLeftOrder;
         internal static ConfigEntry<bool> EnableQuickTrade;
         internal static ConfigEntry<bool> QuickTradeStoreBuyOnly;
 
@@ -56,8 +55,6 @@ namespace BatchTrade
                 "When true, Shift+Click adds/subtracts ShiftStep and Ctrl+Click adds/subtracts CtrlStep on the original + / - buttons.");
             EnableBatchButtons = Config.Bind("WindowBatchTrade", "EnableBatchButtons", true,
                 "When true, replaces the quantity row with a centered row containing -10, -5, +5, +10 buttons.");
-            SymmetricLeftOrder = Config.Bind("WindowBatchTrade", "SymmetricLeftOrder", true,
-                "When true, left buttons are ordered [-10] [-5] [-] ... [+] [+5] [+10]; when false, [-5] [-10] [-] ... [+] [+5] [+10].");
             EnableQuickTrade = Config.Bind("QuickTrade", "EnableQuickTrade", true,
                 "When true, Shift+Click or Ctrl+Click on items in the trade panel bypasses the quantity popup and moves them directly to/from the cart.");
             QuickTradeStoreBuyOnly = Config.Bind("QuickTrade", "QuickTradeStoreBuyOnly", false,
@@ -237,7 +234,7 @@ namespace BatchTrade
                     state.ReboundOriginalButtons = true;
                 }
 
-                if (EnableBatchButtons.Value && (fromOnShow || panel.gameObject.activeInHierarchy))
+                if (EnableBatchButtons.Value && fromOnShow)
                 {
                     BuildAndCenterRow(panel, state);
                 }
@@ -275,44 +272,45 @@ namespace BatchTrade
         {
             if (panel.BtnMinusCnt == null || panel.BtnAddCnt == null) return;
 
-            // Hide the redundant "数量" label.
-            UIText title = panel.countTitle != null ? panel.countTitle : panel._countTitle;
-            if (title != null) title.gameObject.SetActive(false);
+            bool isUseMode = panel._cntMode == DefItemUseCntMode.USE;
 
-            Transform rowParent = state.RowParent != null ? state.RowParent : panel.BtnMinusCnt.transform.parent;
-            if (rowParent == null) return;
-            state.RowParent = rowParent;
+            // Hide the redundant "數量" label in USE mode.
+            UIText title = panel.countTitle != null ? panel.countTitle : panel._countTitle;
+            if (title != null && isUseMode) title.gameObject.SetActive(false);
+
+            // Parent directly to the dialog container (panel.content / panel), NOT BtnMinusCnt's
+            // parent, because hiding "數量" causes the original row container's UILayout to shift.
+            Transform dialogContainer = panel.content != null ? panel.content.transform : panel.transform;
+            if (dialogContainer == null) return;
 
             if (state.ControlRow == null)
             {
+                Transform origRowParent = panel.BtnMinusCnt.transform.parent;
                 RectTransform minusRt = panel.BtnMinusCnt.GetComponent<RectTransform>();
                 state.RowHeight = GetSize(minusRt, false, 36f);
                 state.RowY = minusRt != null
-                    ? rowParent.InverseTransformPoint(minusRt.TransformPoint(minusRt.rect.center)).y
+                    ? dialogContainer.InverseTransformPoint(minusRt.TransformPoint(minusRt.rect.center)).y
                     : 0f;
 
                 GameObject rowGo = new GameObject(ControlRowName);
-                rowGo.layer = rowParent.gameObject.layer;
+                rowGo.layer = dialogContainer.gameObject.layer;
 
                 RectTransform rowRt = rowGo.AddComponent<RectTransform>();
-                rowRt.SetParent(rowParent, false);
+                rowRt.SetParent(dialogContainer, false);
                 rowRt.anchorMin = new Vector2(0.5f, 0.5f);
                 rowRt.anchorMax = new Vector2(0.5f, 0.5f);
                 rowRt.pivot = new Vector2(0.5f, 0.5f);
+                rowRt.sizeDelta = new Vector2(800f, state.RowHeight);
 
                 HorizontalLayoutGroup hlg = rowGo.AddComponent<HorizontalLayoutGroup>();
                 hlg.childAlignment = TextAnchor.MiddleCenter;
                 hlg.spacing = 10f;
-                hlg.childControlWidth = false;
+                hlg.childControlWidth = true;
                 hlg.childControlHeight = false;
                 hlg.childForceExpandWidth = false;
                 hlg.childForceExpandHeight = false;
 
-                ContentSizeFitter csf = rowGo.AddComponent<ContentSizeFitter>();
-                csf.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
-                csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-                // Prevent any parent LayoutGroup or Atom UILayout from moving our row.
+                // Prevent any LayoutGroup or Atom UILayout on dialogContainer from moving our row.
                 rowGo.AddComponent<LayoutElement>().ignoreLayout = true;
                 rowGo.AddComponent<UILayoutElement>().IgnoreLayout = true;
 
@@ -336,8 +334,8 @@ namespace BatchTrade
                 Transform[] items = new Transform[]
                 {
                     panel.BtnMinCnt != null ? panel.BtnMinCnt.transform : null,
-                    (SymmetricLeftOrder.Value ? btnMinus10 : btnMinus5).transform,
-                    (SymmetricLeftOrder.Value ? btnMinus5 : btnMinus10).transform,
+                    btnMinus10.transform,
+                    btnMinus5.transform,
                     panel.BtnMinusCnt.transform,
                     countText != null ? countText.transform : null,
                     panel.BtnAddCnt.transform,
@@ -349,33 +347,57 @@ namespace BatchTrade
                 for (int i = 0; i < items.Length; i++)
                 {
                     if (items[i] == null) continue;
-                    items[i].SetParent(rowRt, false);
-                    items[i].SetSiblingIndex(i);
-                    items[i].localScale = Vector3.one;
+                    RectTransform rt = items[i].GetComponent<RectTransform>();
+                    if (rt == null) continue;
+                    float w = GetSize(rt, true, 36f);
+
+                    rt.SetParent(rowRt, false);
+                    rt.SetSiblingIndex(i);
+                    rt.localScale = Vector3.one;
+
+                    // Explicit LayoutElement width prevents Image.preferredWidth from reporting raw sprite texture size.
+                    LayoutElement le = rt.GetComponent<LayoutElement>();
+                    if (le == null) le = rt.gameObject.AddComponent<LayoutElement>();
+                    le.ignoreLayout = false;
+                    le.minWidth = w;
+                    le.preferredWidth = w;
+                    le.flexibleWidth = 0f;
                 }
 
                 state.ControlRow = rowRt;
+
+                if (LogSource != null)
+                {
+                    LogSource.LogInfo(string.Format("BatchTrade row created: dialog='{0}', origParent='{1}', origGrandParent='{2}', rowY={3:F1}",
+                        dialogContainer.name,
+                        origRowParent != null ? origRowParent.name : "null",
+                        (origRowParent != null && origRowParent.parent != null) ? origRowParent.parent.name : "null",
+                        state.RowY));
+                }
             }
 
-            // Rebuild row width, then align its horizontal center directly to the parent dialog center.
             RectTransform row = state.ControlRow;
+            row.gameObject.SetActive(isUseMode);
+            if (!isUseMode) return;
+
+            // Center the HorizontalLayoutGroup directly inside dialogContainer (x = 0) and rebuild.
             row.localPosition = new Vector3(0f, state.RowY, 0f);
             row.localScale = Vector3.one;
             LayoutRebuilder.ForceRebuildLayoutImmediate(row);
 
-            RectTransform dialogRt = panel.GetComponent<RectTransform>();
+            RectTransform dialogRt = dialogContainer.GetComponent<RectTransform>();
             if (dialogRt != null)
             {
                 float maxW = GetSize(dialogRt, true, 820f) * 0.86f;
-                if (row.rect.width > maxW && maxW > 200f)
+                float prefW = LayoutUtility.GetPreferredWidth(row);
+                if (prefW > maxW && maxW > 200f)
                 {
-                    float scale = maxW / row.rect.width;
+                    float scale = maxW / prefW;
                     row.localScale = new Vector3(scale, scale, 1f);
                 }
 
                 Vector3 dialogCenter = dialogRt.TransformPoint(dialogRt.rect.center);
-                Vector3 rowCenter = row.TransformPoint(row.rect.center);
-                row.position = new Vector3(row.position.x + (dialogCenter.x - rowCenter.x), row.position.y, row.position.z);
+                row.position = new Vector3(dialogCenter.x, row.position.y, row.position.z);
             }
         }
 
@@ -477,7 +499,6 @@ namespace BatchTrade
         private sealed class PanelUiState
         {
             public bool ReboundOriginalButtons;
-            public Transform RowParent;
             public RectTransform ControlRow;
             public float RowHeight;
             public float RowY;
@@ -494,8 +515,8 @@ namespace BatchTrade
         }
     }
 
-    [HarmonyPatch(typeof(ItemUseCntPanel), "OnShow")]
-    internal static class ItemUseCntOnShowPatch
+    [HarmonyPatch(typeof(ItemUseCntPanel), "SetData")]
+    internal static class ItemUseCntSetDataPatch
     {
         [HarmonyPostfix]
         private static void Postfix(ItemUseCntPanel __instance)

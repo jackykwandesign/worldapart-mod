@@ -6,7 +6,7 @@ BepInEx 6 (IL2CPP) mod for **不問凡塵 (WorldApart)** (`AppID: 4209920`) that
 
 1. **Window Batch Trade (`Game.ItemUseCntPanel`)**
    - **Modifier Hotkeys on `+` / `-`:** `Shift + Click` adds/subtracts `5` (`ShiftStep`), `Ctrl + Click` adds/subtracts `10` (`CtrlStep`), with hold-to-repeat support.
-   - **Native-Style Responsive Row:** Hides the redundant `数量` label and replaces the row with a centered `HorizontalLayoutGroup` cloning the game's `UIButton` styling:
+   - **Native-Style Responsive Row:** Hides the redundant `數量` label and replaces the row with a centered `HorizontalLayoutGroup` cloning the game's `UIButton` styling:
      ```text
      [<<] [-10] [-5] [-]   1   [+] [+5] [+10] [>>]
      ```
@@ -14,7 +14,7 @@ BepInEx 6 (IL2CPP) mod for **不問凡塵 (WorldApart)** (`AppID: 4209920`) that
 2. **Quick Trade (`Game.NpcDealPanel`)**
    - **Direct-to-Cart Hotkeys:** `Shift + Click` (`5`) or `Ctrl + Click` (`10`) on an item in the trade panel bypasses the quantity popup completely and moves items directly into the cart.
    - **Edge-Case Clamping:** If fewer items remain than the step (e.g. `2` left when pressing `Shift+Click` or `Ctrl+Click`), only the existing `2` items are moved. If only `1` item remains, the quantity popup is always skipped whether a hotkey is held or not.
-   - **Original Restrictions & Confirmation Intact:** Equipped-artifact and reputation/scriptorium lock checks still run via vanilla toasts, and you still click the original **确认 (`Space`)** button to finalize the trade.
+   - **Original Restrictions & Confirmation Intact:** Equipped-artifact and reputation/scriptorium lock checks still run via vanilla toasts, and you still click the original **確認 (`Space`)** button to finalize the trade.
 
 ---
 
@@ -28,10 +28,11 @@ batch-trade/
 ├── workshop/                       # Ready-to-upload Steam Workshop content folder
 │   ├── BatchTrade.dll              # Compiled plugin
 │   ├── common.ps1                  # Steam AppID 4209920 game folder locator
-│   ├── install.ps1 / 安装.bat      # Copies DLL to <GameDir>\BepInEx\plugins\BatchTrade\
-│   ├── uninstall.ps1 / 卸载.bat    # Removes DLL and config
+│   ├── install.ps1 / 安裝.bat      # Copies DLL to <GameDir>\BepInEx\plugins\BatchTrade\
+│   ├── uninstall.ps1 / 卸載.bat    # Removes DLL and config
+│   ├── preview.jpg                 # Steam Workshop cover image (16:9, < 1 MB)
 │   ├── workshop_description.txt    # Steam Workshop page description
-│   └── 使用说明.txt                # Subscriber instructions
+│   └── 使用說明.txt                # Subscriber instructions
 ├── scripts/
 │   ├── build.ps1                   # Builds BatchTrade.dll (dotnet SDK or csc.exe fallback)
 │   ├── release.ps1 / release.bat   # Initial publish to Steam Workshop via SteamCMD
@@ -46,23 +47,24 @@ batch-trade/
 Requires **BepInEx 6 (IL2CPP)** installed in your **不問凡塵 (WorldApart)** game directory.
 
 1. Close the game (`WorldApart.exe`).
-2. Run `workshop\安装.bat` (or copy `workshop\BatchTrade.dll` into `<GameDir>\BepInEx\plugins\BatchTrade\`).
+2. Run `workshop\安裝.bat` (or copy `workshop\BatchTrade.dll` into `<GameDir>\BepInEx\plugins\BatchTrade\`).
 3. Launch the game.
 
-To uninstall, close the game and run `workshop\卸载.bat`.
+To uninstall, close the game and run `workshop\卸載.bat`.
 
 ## Configuration
 
-After launching once, edit `<GameDir>\BepInEx\config\com.local.buwenfanchen.batchtrade.cfg`:
+After launching once, close the game and edit `<GameDir>\BepInEx\config\com.local.buwenfanchen.batchtrade.cfg`:
 
-- `ShiftStep` (default `5`): step for `Shift` hotkey and `-5` / `+5` buttons (min `1`).
-- `CtrlStep` (default `10`): step for `Ctrl` hotkey and `-10` / `+10` buttons (min `1`).
-- `EnableWindowModifierKeys` (default `true`): enable `Shift`/`Ctrl` modifiers on original `+` / `-` buttons.
-- `EnableBatchButtons` (default `true`): add `-10`, `-5`, `+5`, `+10` buttons to `ItemUseCntPanel`.
-- `SymmetricLeftOrder` (default `true`): `true` orders left buttons as `[-10] [-5] [-]`; `false` orders them as `[-5] [-10] [-]`.
-- `EnableQuickTrade` (default `true`): enable `Shift`/`Ctrl + Click` direct-to-cart bypass in `NpcDealPanel`.
-- `QuickTradeStoreBuyOnly` (default `false`): `false` enables quick trade for buying, selling, and removing cart items; `true` restricts it to buying from NPC stores.
-- `DebugLayoutLog` (default `false`): log `ItemUseCntPanel` hierarchy and `RectTransform` metrics once on first open.
+- **`[General]`**
+  - `ShiftStep` (default `5`): quantity added/subtracted per click for `Shift` hotkey and `-5` / `+5` buttons (min `1`; button labels update automatically).
+  - `CtrlStep` (default `10`): quantity added/subtracted per click for `Ctrl` hotkey and `-10` / `+10` buttons (min `1`; takes precedence if both `Ctrl` and `Shift` are held).
+- **`[WindowBatchTrade]`**
+  - `EnableWindowModifierKeys` (default `true`): enable `Shift`/`Ctrl` modifiers on original `+` / `-` buttons.
+  - `EnableBatchButtons` (default `true`): replace the quantity row with centered `-10`, `-5`, `+5`, `+10` buttons.
+- **`[QuickTrade]`**
+  - `EnableQuickTrade` (default `true`): enable `Shift`/`Ctrl + Click` direct-to-cart bypass in `NpcDealPanel`.
+  - `QuickTradeStoreBuyOnly` (default `false`): `false` enables quick trade for buying, selling, and removing cart items; `true` restricts it to buying from NPC stores.
 
 ## Build from Source
 

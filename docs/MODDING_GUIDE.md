@@ -53,11 +53,11 @@ Each mod lives under `mods/<mod-name>/` and is completely self-contained (`src/`
 │       ├── workshop/                     # Exact folder uploaded to Steam Workshop
 │       │   ├── <ModName>.dll             # Compiled plugin binary
 │       │   ├── common.ps1                # Auto-locates WorldApart via appmanifest_4209920.acf
-│       │   ├── install.ps1 / 安装.bat    # Copies DLL to <GameDir>\BepInEx\plugins\<ModName>\
-│       │   ├── uninstall.ps1 / 卸载.bat  # Removes DLL & config
-│       │   ├── preview.jpg               # Workshop cover image (< 1 MB)
-│       │   ├── workshop_description.txt  # Multi-line Workshop description (synced into workshop.vdf)
-│       │   └── 使用说明.txt              # Offline subscriber instructions
+│       │   ├── install.ps1 / 安裝.bat    # Copies DLL to <GameDir>\BepInEx\plugins\<ModName>\
+│       │   ├── uninstall.ps1 / 卸載.bat  # Removes DLL & config
+│       │   ├── preview.jpg               # Workshop cover image (16:9, < 1 MB, Traditional Chinese)
+│       │   ├── workshop_description.txt  # Multi-line Workshop description (Traditional Chinese)
+│       │   └── 使用說明.txt              # Offline subscriber instructions (Traditional Chinese)
 │       ├── scripts/
 │       │   ├── build.ps1                 # Compiles src/ into workshop/<ModName>.dll
 │       │   ├── release.ps1 / release.bat # Initial Workshop publish (writes local .env & workshop.vdf)
@@ -77,13 +77,13 @@ You can inspect everything in the game with PowerShell + `BepInEx\core\Mono.Ceci
    - Load `Mono.Cecil.dll` and read `Game.dll` to list namespaces, classes, properties, backing fields (`_<name>_k__BackingField`), and exact method parameter signatures.
    - Check whether ID wrapper types (e.g. `LubanDatas.TbItemId`) are value types (`IsValueType == true`, access `.Value`) and note that collections are `Il2CppSystem.Collections.Generic.List<T>` / `Dictionary<K,V>`.
 2. **Trace native call graphs (`MethodAddressToToken.db` + `GameAssembly.dll`):**
-   - `BepInEx\interop\MethodAddressToToken.db` (`UMTM` v1) maps `Game.dll` metadata tokens (`asmIdx == 0`) to native RVAs in `GameAssembly.dll`.
-   - Convert RVAs to PE file offsets via section headers, then scan `0xE8`/`0xE9` (`CALL`/`JMP`) instructions to verify what a game method actually calls at runtime (and whether it calls property getters or reads backing fields inline).
+   - `BepInEx\interop\MethodAddressToToken.db` (`UMTM` v1) header is `magic[4]`, `ver`, `asmCount`, `entryCount`, `dataOffset`, followed by `asmCount` 7-bit strings, then **parallel arrays** at `dataOffset`: `entryCount × uint64 RVA`, then `entryCount × (int32 token, int32 asmIdx)` (`Game.dll` is `asmIdx == 0`).
+   - Convert RVAs to PE file offsets via section headers, then scan `0xE8`/`0xE9` (`CALL`/`JMP`) instructions to verify what a game method actually calls at runtime (whether helpers are inlined, whether property getters are skipped, and how large the target method is).
 3. **Inspect string literals (`global-metadata.dat`):**
    - Header offsets `8..20` (`stringLiteralOffset`, `stringLiteralSize`, `stringLiteralDataOffset`, `stringLiteralDataSize`) let you search exact log prefixes, PlayerPrefs keys, and internal names.
-4. **Extract base Luban JSON tables (`DefaultPackage\*.bundle`):**
-   - Search `.bundle` files for the table name (e.g., `tbnpcbagrule`).
-   - If the file starts with `A1BNDLHP`, read the 32-bit LE header length at offset `12` (`baseOff = 16`), skip to `UnityFS`, LZ4-decompress the blocks info and data blocks, and extract the UTF-8 JSON array.
+4. **Locate & extract YooAsset bundles (`DefaultPackage\*.bundle`):**
+   - Look up any prefab or table path in `DefaultPackage\DefaultPackage_1.0.json` to map `AssetPath` → `BundleID` → `BundleList[BundleID].FileHash + ".bundle"` instead of scanning all bundles.
+   - If the bundle starts with `A1BNDLHP`, skip to `UnityFS`, LZ4-decompress the blocks info and data blocks, and extract the UTF-8 JSON array or inspect prefab strings.
 
 ---
 
@@ -112,11 +112,26 @@ You can inspect everything in the game with PowerShell + `BepInEx\core\Mono.Ceci
    - Native IL2CPP code frequently inlines property getters and reads C++ fields directly.
    - Mutate `item._<prop>_k__BackingField` directly when tables are loaded/published (`ConfigManager.PublishTables`, `ConfigManager.LoadTables`) and/or right before cached structures are built (e.g., `NpcBagRule.GetPreparedSupply` prefix).
    - If you also postfix a getter (`get_<prop>`), read `_<prop>_k__BackingField` (not the property getter) inside your mutation helper so you don't read back your own postfixed return value and skip the write.
-3. **Always log attached hooks on startup:**
+3. **Check method inlining & size before hooking:**
+   - IL2CPP frequently inlines helpers (e.g., `NpcDealPanel.DoubleConfirmItemUseCnt` is inlined into `TransformCell`) and emits tiny tail-jump wrappers (`<= 0x20` bytes). Verify call graphs in `GameAssembly.dll` and hook larger caller/lifecycle methods (or rebind button delegates directly).
+4. **Always log attached hooks on startup:**
    ```csharp
    foreach (var m in harmony.GetPatchedMethods())
        Log.LogInfo(string.Format("Hooked: {0}.{1}", m.DeclaringType != null ? m.DeclaringType.FullName : "?", m.Name));
    ```
+
+### UI Modding & Reusing Native UI
+WorldApart uses two UI frameworks: **Atom UI** (`Game.BaseUI` + `A1GUI.dll`: `UIButton`, `UIText`, `UILayout`, `UILayoutElement`, `UIStateSwitcher`) and **UPF** (`A1.UPF.Runtime.dll`: `A1PointerClick`, `A1StateHost`). Reference `mods/batch-trade/src/Plugin.cs` for a complete Atom UI example:
+
+- **Panel lifecycle order (`Initialize` → `OnShow` → `SetData`):** `UIManager.ShowPanelById` calls `OnShow()` *before* its callback invokes `SetData()` / `UIStateSwitcher`. Hook `SetData` (not `Initialize`/`OnShow`) when creating/centering UI that depends on panel mode or live `RectTransform` geometry.
+- **Clone native buttons:** Call `UnityEngine.Object.Instantiate<GameObject>(source.gameObject, parent, false)` to inherit native sprites, 9-sliced borders (`Image.Type.Sliced`), scale animations, and audio. Clear original delegates (`OnClick`, `OnLongTouchRepeat`, etc.) and assign managed callbacks via `Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(...)`.
+- **Icon-only buttons → text buttons:** Disable inner icon child `GameObject`s (keep root border `Image`) and add a centered `TextMeshProUGUI` copying `font`, `fontSharedMaterial`, and `color` from an existing `UIText` (explicitly set `FontStyles.Normal` to avoid inheriting italics).
+- **Avoid Atom `UILayout` drift:** Atom's `UILayout` ignores Unity's `LayoutElement.ignoreLayout` — set **`Atom.UI.Runtime.Components.UILayoutElement.IgnoreLayout = true`** on injected containers. Parent custom rows directly to a stable dialog container (e.g., `panel.content`), not inside a `UILayout` sub-row that shrinks when siblings are hidden.
+- **Centering with Unity `HorizontalLayoutGroup`:** Button `Image.preferredWidth` reports raw high-res sprite texture width (not `RectTransform.sizeDelta.x`). Always set `childControlWidth = true`, `childForceExpandWidth = false`, and attach a `LayoutElement` (`minWidth = preferredWidth = w`, `flexibleWidth = 0`) to every child.
+
+### IL2CPP Runtime Pitfalls
+- **`Il2CppSystem.Nullable<T>` field getters throw `NullReferenceException` when `HasValue == false`:** `il2cpp_value_box` returns `IntPtr.Zero`, crashing `Il2CppObjectBase.CreateGCHandle`. Read raw native bytes instead via `NativeFieldInfoPtr_<field>` + `IL2CPP.il2cpp_field_get_offset(...)` + `Marshal.ReadByte(ptr)` (`+0` `hasValue`) / `Marshal.ReadInt32(ptr, 4)` (`+4` `value`) on `instance.Pointer`.
+- **Keyboard input:** Use Unity's new Input System (`UnityEngine.InputSystem.Keyboard.current.ctrlKey.isPressed` / `shiftKey.isPressed`), keeping `UnityEngine.Input.GetKey(...)` only as a `try/catch` fallback.
 
 ---
 
@@ -131,8 +146,9 @@ Reference `BepInEx.Core`, `BepInEx.Unity.IL2CPP`, `0Harmony`, `Il2CppInterop.Run
 ### Option B — Zero-SDK Windows Fallback (`csc.exe`)
 If `dotnet` SDK is not installed, keep `Plugin.cs` C# 5 compatible (e.g., `string.Format` instead of `$"..."`) and compile using `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe` with `/nostdlib /noconfig /target:library`, referencing:
 - `<GameDir>\dotnet\System.Private.CoreLib.dll`, `System.Runtime.dll`, `netstandard.dll`, `mscorlib.dll`, `System.Collections.dll`, `System.Linq.dll`
-- `<GameDir>\BepInEx\core\BepInEx.Core.dll`, `BepInEx.Unity.IL2CPP.dll`, `0Harmony.dll`, `Il2CppInterop.Runtime.dll`
+- `<GameDir>\BepInEx\core\BepInEx.Core.dll`, `BepInEx.Unity.IL2CPP.dll`, `0Harmony.dll`, `Il2CppInterop.Common.dll`, `Il2CppInterop.Runtime.dll`
 - `<GameDir>\BepInEx\interop\Il2Cppmscorlib.dll`, `A1Framework.dll`, `Game.dll`, `Luban.Runtime.dll`
+- *Additional refs for UI/Input mods:* `Il2CppSystem.dll`, `Il2CppSystem.Core.dll`, `A1GUI.dll`, `UnityEngine.CoreModule.dll`, `UnityEngine.UI.dll`, `UnityEngine.UIModule.dll`, `UnityEngine.TextRenderingModule.dll`, `Unity.TextMeshPro.dll`, `Unity.InputSystem.dll`, `UnityEngine.InputModule.dll`, `UnityEngine.InputLegacyModule.dll`. Note that `UnityEngine.CoreModule.dll` has a self-referencing `AssemblyRef` that breaks legacy `csc.exe` (`CS0008`); copy `mods/batch-trade/scripts/build.ps1` to auto-sanitize compile-time refs into git-ignored `src\obj\csc-refs\` using `Mono.Cecil`.
 
 Verify the output DLL's references with `Mono.Cecil` to confirm it references `System.Private.CoreLib 6.0.0.0` (pure `.NET 6`, no `.NET Framework 4.0` references).
 
@@ -173,11 +189,16 @@ Check top-to-bottom for these four checkpoints:
 
 ## 7. Packaging for End Users
 
+### Language & Workshop Cover Standards (Required for All New Mods)
+- **Traditional Chinese (繁體中文) only for all user-facing text:** Every user-facing asset and prompt — `preview.jpg`, `workshop_description.txt`, `使用說明.txt`, `安裝.bat` / `卸載.bat`, PowerShell installer messages (`common.ps1`, `install.ps1`, `uninstall.ps1`), and any in-game UI text added by the mod — must be written in **Traditional Chinese (繁體中文)**.
+- **16:9 Workshop Cover (`workshop\preview.jpg`):** Steam Workshop list cards crop thumbnails to widescreen; generate a **16:9 landscape** image (e.g. `1280 × 720`, strictly **under 1 MB**) with a centered bold Traditional Chinese title, concise feature subtitle, and clean visual badges so the mod's purpose is immediately readable even at small list thumbnail size.
+
+### Installer Package Layout
 Because Steam Workshop downloads BepInEx mods to `steamapps\workshop\content\4209920\<WorkshopID>\` rather than `BepInEx\plugins\`, package `workshop/` so subscribers have both one-click and manual install paths:
 - **`common.ps1`:** Reads `HKCU:\Software\Valve\Steam` → `steamapps\libraryfolders.vdf` → `appmanifest_4209920.acf` to auto-locate `WorldApart.exe`, verifies `WorldApart` is not running, and checks for `BepInEx\core\BepInEx.Unity.IL2CPP.dll`.
-- **`install.ps1` / `安装.bat` & `uninstall.ps1` / `卸载.bat`:** UTF-8 (`chcp 65001`) wrappers copying/removing `<ModName>.dll` in `<GameDir>\BepInEx\plugins\<ModName>\`.
-- **`workshop\使用说明.txt` & `workshop\workshop_description.txt`:** Document features, the BepInEx 6 IL2CPP prerequisite (`3814675406`), auto install (`安装.bat`), manual install path, config keys, uninstall steps, and source repo URL.
-- **`workshop\preview.jpg`:** Cover image strictly **under 1 MB** (1:1 square crops cleanly across Steam thumbnails).
+- **`install.ps1` / `安裝.bat` & `uninstall.ps1` / `卸載.bat`:** UTF-8 (`chcp 65001`) wrappers copying/removing `<ModName>.dll` in `<GameDir>\BepInEx\plugins\<ModName>\`.
+- **`workshop\使用說明.txt` & `workshop\workshop_description.txt`:** Document features, the BepInEx 6 IL2CPP prerequisite (`3814675406`), auto install (`安裝.bat`), manual install path, config keys, uninstall steps, and source repo URL.
+- **`workshop\preview.jpg`:** 16:9 cover image strictly **under 1 MB**.
 
 ---
 
@@ -210,3 +231,6 @@ The in-game Workshop uploader only accepts native `mod.json` packs; upload `work
 | Steam Workshop description shows literal `\n` and `\\` | SteamCMD VDF parser does not unescape `\n` or `\\` in `"description"` | Write real multi-line text and single `\` in `"description"` (only sanitize raw `"` quotes) |
 | `steamcmd.exe` not auto-detected | Valve's `steamcmd.zip` does not add itself to `PATH` or Registry | Pass `-SteamCmdPath` once (saved to `.env` for future updates) or add its folder to `PATH` |
 | `csc.exe` fallback fails with `CS0008` on `UnityEngine.CoreModule.dll` | `Il2CppInterop` emits a self-referencing `AssemblyRef` in `UnityEngine.CoreModule.dll` that `.NET 4.8 csc.exe` cannot resolve | Use `Mono.Cecil` in `build.ps1` to rewrite self-referencing `BaseType`s to local `TypeDef`s and remove the self `AssemblyRef` into a temporary copy under `src\obj\csc-refs\` (see `mods/batch-trade/scripts/build.ps1`) |
+| Reading `Il2CppSystem.Nullable<T>` field throws `NullReferenceException` in `CreateGCHandle` | `il2cpp_value_box` returns `IntPtr.Zero` when `HasValue == false` | Read native bytes directly via `NativeFieldInfoPtr_<field>` + `IL2CPP.il2cpp_field_get_offset` + `Marshal.ReadByte`/`ReadInt32` on `instance.Pointer` |
+| Injected UI row shifts off-center after `OnShow` | Atom `UILayout` ignores Unity's `LayoutElement.ignoreLayout`, or parent sub-row shrinks in `LateUpdate()`, or `OnShow` ran before `SetData` | Parent row to a stable dialog container (`panel.content`), add `UILayoutElement.IgnoreLayout = true`, and hook `SetData` instead of `OnShow` |
+| Unity `HorizontalLayoutGroup` aligns buttons off-center | `Image.preferredWidth` reports raw high-res sprite width instead of `RectTransform.sizeDelta.x` | Set `childControlWidth = true`, `childForceExpandWidth = false`, and set `LayoutElement.minWidth = preferredWidth = w` (`flexibleWidth = 0`) on each child |

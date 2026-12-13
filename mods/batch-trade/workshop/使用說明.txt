@@ -1,0 +1,52 @@
+批量快捷交易 (Batch Trade) — 使用說明
+
+【功能說明】
+1. 數量彈窗批量增減：
+   - 在數量調整彈窗原有的「+ / -」按鈕上：Shift + 點擊增減 5，Ctrl + 點擊增減 10（支援長按連發）。
+   - 新增與遊戲原生風格一致的「-10」「-5」「+5」「+10」按鈕並置中排列，與原有按鈕共用同一調整邏輯，自動限制在 [1, 最大數量]。
+2. 商店快捷加入交易欄：
+   - 在 NPC 商店 / 交易介面直接 Shift + 點擊（5 個）或 Ctrl + 點擊（10 個）物品，跳過數量彈窗直接加入交易欄。
+   - 剩餘數量不足設定數量時會自動按現有數量移動（例如僅剩 2 個時只移動 2 個）；僅剩 1 個時無論是否按住快捷鍵均直接跳過彈窗。
+   - 最終仍需按原版流程點擊「確認（Space）」完成交易，不會繞過解鎖或已裝備限制。
+
+【前置環境】
+需要 BepInEx 6 (IL2CPP) 環境（Steam 創意工坊前置 ID: 3814675406）。
+
+【自動安裝（推薦）】
+1. 完全退出遊戲（WorldApart.exe）。
+2. 雙擊本目錄中的「安裝.bat」。
+3. 重新啟動遊戲即可生效。
+
+【手動安裝】
+1. 完全退出遊戲。
+2. 將 BatchTrade.dll 複製到：
+   <遊戲目錄>\BepInEx\plugins\BatchTrade\BatchTrade.dll
+3. 啟動遊戲即可生效。
+
+【設定檔與全部參數說明】
+首次啟動後自動產生（請先退出遊戲再修改）：
+<遊戲目錄>\BepInEx\config\com.local.buwenfanchen.batchtrade.cfg
+
+[General]
+- ShiftStep = 5
+  按住 Shift 或點擊「-5 / +5」按鈕時，每次增減的數量（可自訂如 20、50；最小為 1，按鈕文字會自動更新）。
+- CtrlStep = 10
+  按住 Ctrl 或點擊「-10 / +10」按鈕時，每次增減的數量（可自訂如 50、100；最小為 1，同時按住 Ctrl + Shift 時以 Ctrl 優先）。
+
+[WindowBatchTrade]
+- EnableWindowModifierKeys = true
+  是否在彈窗原有的「+ / -」按鈕上啟用 Shift / Ctrl 快捷加減（設為 false 則恢復每次只加減 1）。
+- EnableBatchButtons = true
+  是否在數量彈窗新增「-10」「-5」「+5」「+10」按鈕並置中排列（設為 false 則保留原版介面）。
+
+[QuickTrade]
+- EnableQuickTrade = true
+  是否在商店 / 交易介面啟用 Shift / Ctrl + 點擊跳過彈窗直接加入交易欄（設為 false 則關閉快捷交易）。
+- QuickTradeStoreBuyOnly = false
+  快捷交易適用範圍：false 同時支援商店買入、背包賣出與從交易欄退回；true 僅限從 NPC 商店買入時觸發。
+
+【解除安裝】
+完全退出遊戲後，雙擊「卸載.bat」，或手動刪除 BepInEx\plugins\BatchTrade\ 與上述 .cfg 檔案。
+
+【開源原始碼】
+https://github.com/jackykwandesign/worldapart-mod

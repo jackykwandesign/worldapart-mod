@@ -19,7 +19,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3814675406
 1. 完全退出遊戲（WorldApart.exe）。
 2. 在 Steam 創意工坊訂閱本模組，等待下載完成。
 3. 打開本模組的工坊下載目錄（Steam庫\steamapps\workshop\content\4209920\<工坊ID>\）。
-4. 雙擊執行「安装.bat」，腳本會自動定位遊戲目錄並將外掛安裝到 BepInEx\plugins\BatchTrade\。
+4. 雙擊執行「安裝.bat」，腳本會自動定位遊戲目錄並將外掛安裝到 BepInEx\plugins\BatchTrade\。
 5. 重新啟動遊戲即可生效。
 
 【手動安裝流程】
@@ -30,21 +30,31 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3814675406
    <遊戲目錄>\BepInEx\plugins\BatchTrade\BatchTrade.dll
 5. 啟動遊戲即可生效。
 
-【自訂設定】
-首次啟動遊戲後會自動產生設定檔：
+【自訂設定（全部參數說明）】
+首次啟動遊戲後會自動產生設定檔（請先退出遊戲再修改）：
 <遊戲目錄>\BepInEx\config\com.local.buwenfanchen.batchtrade.cfg
-可依需求修改：
-- ShiftStep = 5（Shift 快捷鍵與 -5/+5 按鈕步長）
-- CtrlStep = 10（Ctrl 快捷鍵與 -10/+10 按鈕步長）
-- EnableWindowModifierKeys = true（是否啟用原版 +/- 按鈕的 Shift/Ctrl 快捷鍵）
-- EnableBatchButtons = true（是否在數量彈窗新增 -10/-5/+5/+10 按鈕）
-- SymmetricLeftOrder = true（左側按鈕排列順序：true 為 [-10][-5][-]，false 為 [-5][-10][-]）
-- EnableQuickTrade = true（是否啟用交易介面 Shift/Ctrl 直接移入交易欄）
-- QuickTradeStoreBuyOnly = false（false 同時支援買入/賣出/退回；true 僅限從 NPC 商店買入）
+
+[General]
+- ShiftStep = 5
+  按住 Shift 或點擊「-5 / +5」按鈕時，每次增減的數量（可自由改為如 20、50；最小為 1，按鈕文字會自動同步顯示）。
+- CtrlStep = 10
+  按住 Ctrl 或點擊「-10 / +10」按鈕時，每次增減的數量（可自由改為如 50、100；最小為 1，同時按住 Ctrl + Shift 時以 Ctrl 優先）。
+
+[WindowBatchTrade]
+- EnableWindowModifierKeys = true
+  是否在數量彈窗原有的「+ / -」按鈕上啟用 Shift / Ctrl 快捷加減（false 則恢復每次只加減 1）。
+- EnableBatchButtons = true
+  是否在數量彈窗新增「-10」「-5」「+5」「+10」按鈕並置中排列（false 則保留原版按鈕列）。
+
+[QuickTrade]
+- EnableQuickTrade = true
+  是否在商店 / 交易介面啟用 Shift / Ctrl + 點擊跳過彈窗直接加入交易欄（false 則關閉快捷交易，所有多件物品均開啟彈窗）。
+- QuickTradeStoreBuyOnly = false
+  快捷交易適用範圍：false 同時支援商店買入、背包賣出與從交易欄退回；true 僅限從 NPC 商店買入時生效。
 
 【更新與解除安裝】
-- 更新：Steam 更新工坊檔案後，退出遊戲重新雙擊「安装.bat」（或重新覆蓋 BatchTrade.dll）。
-- 解除安裝：退出遊戲後雙擊「卸载.bat」，或手動刪除 BepInEx\plugins\BatchTrade\BatchTrade.dll 及設定檔。
+- 更新：Steam 更新工坊檔案後，退出遊戲重新雙擊「安裝.bat」（或重新覆蓋 BatchTrade.dll）。
+- 解除安裝：退出遊戲後雙擊「卸載.bat」，或手動刪除 BepInEx\plugins\BatchTrade\BatchTrade.dll 及設定檔。
 
 【開源專案 / 原始碼】
 GitHub：https://github.com/jackykwandesign/worldapart-mod
