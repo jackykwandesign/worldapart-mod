@@ -88,11 +88,18 @@ foreach ($f in $requiredFiles) {
   }
 }
 
-# Locate preview image
+# Locate preview image (workshop/ first, then repo root)
+if ($PreviewFile -and -not (Test-Path -LiteralPath $PreviewFile -PathType Leaf)) {
+  $inWorkshop = Join-Path $WorkshopDir (Split-Path -Leaf $PreviewFile)
+  if (Test-Path -LiteralPath $inWorkshop -PathType Leaf) { $PreviewFile = $inWorkshop }
+}
 if (-not $PreviewFile) {
-  foreach ($cand in @("preview.jpg", "preview.png", "cover.jpg", "cover.png")) {
-    $p = Join-Path $RepoRoot $cand
-    if (Test-Path -LiteralPath $p -PathType Leaf) { $PreviewFile = $p; break }
+  foreach ($dir in @($WorkshopDir, $RepoRoot)) {
+    foreach ($cand in @("preview.jpg", "preview.png", "cover.jpg", "cover.png")) {
+      $p = Join-Path $dir $cand
+      if (Test-Path -LiteralPath $p -PathType Leaf) { $PreviewFile = $p; break }
+    }
+    if ($PreviewFile) { break }
   }
 }
 if ($PreviewFile) {
@@ -105,13 +112,13 @@ if ($PreviewFile) {
   }
   Write-Host ("  Preview image: {0} ({1} KB)" -f $PreviewFile, $sizeKB)
 } else {
-  Write-Host "  Warning: No preview.jpg / preview.png found in repo root (Steam requires a preview image under 1 MB for a new item)." -ForegroundColor Yellow
+  Write-Host "  Warning: No preview.jpg / preview.png found in workshop/ or repo root (Steam requires a preview image under 1 MB for a new item)." -ForegroundColor Yellow
 }
 
 # 3. Create or update workshop.vdf while preserving existing publishedfileid
 Write-Host "[3/4] Preparing workshop.vdf..." -ForegroundColor Cyan
 $resolvedId = "0"
-$existingTitle = "每月商店补货 9999 (Monthly Shop Restock 9999)"
+$existingTitle = "每月商店補貨 9999 (Monthly Shop Restock 9999)"
 $effectiveVis  = if ($Visibility -ge 0) { $Visibility } else { 2 }
 
 if (Test-Path -LiteralPath $VdfPath -PathType Leaf) {

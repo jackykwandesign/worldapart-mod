@@ -1,38 +1,41 @@
-每月商店补货 9999 (Monthly Shop Restock 9999)
+每月商店補貨 9999 (Monthly Shop Restock 9999)
 
-【功能说明】
-将所有 NPC / 商店每月刷新（EVERY_MONTH）的商品补货数量上限提升至 9999，方便每月批量购买。
-- 默认跳过灵石（itemId = 50000，保留原有的 100000 / 200000）。
-- 基于 BepInEx 6 IL2CPP 运行时动态生效：支持现有存档（过月刷新后生效），也自动兼容其他模组新增或修改的商店商品。
+【功能說明】
+將所有 NPC / 商店每月刷新（EVERY_MONTH）的商品補貨數量上限提升至 9999，方便每月批量購買。
+- 預設跳過靈石（itemId = 50000，保留原有的 100000 / 200000）。
+- 基於 BepInEx 6 IL2CPP 執行時期動態生效：支援現有存檔（過月刷新後生效），也自動相容其他模組新增或修改的商店商品。
 
-【前置环境要求（必装）】
-本模组依赖 BepInEx 6 (IL2CPP) 环境，请先安装适配环境：
+【前置環境要求（必裝）】
+本模組依賴 BepInEx 6 (IL2CPP) 環境，請先安裝適配環境：
 https://steamcommunity.com/sharedfiles/filedetails/?id=3814675406
-如已安装 BepInEx 6 IL2CPP 且其他 BepInEx 模组正常运行，无需重复安装。
+如已安裝 BepInEx 6 IL2CPP 且其他 BepInEx 模組正常運作，無需重複安裝。
 
-【自动安装流程（推荐）】
-1. 完全退出游戏（WorldApart.exe）。
-2. 在 Steam 创意工坊订阅本模组，等待下载完成。
-3. 打开本模组的工坊下载目录（通常位于：Steam库\steamapps\workshop\content\4209920\<作品ID>\）。
-4. 双击运行“安装.bat”，脚本会自动定位游戏目录并将插件安装到 BepInEx\plugins\MonthlyRestock9999\。
-5. 重新启动游戏，进入存档并推进 1 个月后，商店商品即会按 9999 补货。
+【自動安裝流程（推薦）】
+1. 完全退出遊戲（WorldApart.exe）。
+2. 在 Steam 創意工坊訂閱本模組，等待下載完成。
+3. 打開本模組的工坊下載目錄（通常位於：Steam庫\steamapps\workshop\content\4209920\3855656764\）。
+4. 雙擊執行「安装.bat」，腳本會自動定位遊戲目錄並將外掛安裝到 BepInEx\plugins\MonthlyRestock9999\。
+5. 重新啟動遊戲，進入存檔並推進 1 個月後，商店商品即會按 9999 補貨。
 
-【手动安装流程】
-1. 完全退出游戏。
-2. 在 Steam 游戏库右键《不问凡尘》→ 管理 → 浏览本地文件，打开游戏根目录。
-3. 在游戏根目录的 BepInEx\plugins\ 下新建文件夹 MonthlyRestock9999。
-4. 将工坊下载目录中的 MonthlyRestock9999.dll 复制到：
-   <游戏目录>\BepInEx\plugins\MonthlyRestock9999\MonthlyRestock9999.dll
-5. 启动游戏即可生效。
+【手動安裝流程】
+1. 完全退出遊戲。
+2. 在 Steam 遊戲庫右鍵《不問凡塵》→ 管理 → 瀏覽本機檔案，打開遊戲根目錄。
+3. 在遊戲根目錄的 BepInEx\plugins\ 下新建資料夾 MonthlyRestock9999。
+4. 將工坊下載目錄中的 MonthlyRestock9999.dll 複製到：
+   <遊戲目錄>\BepInEx\plugins\MonthlyRestock9999\MonthlyRestock9999.dll
+5. 啟動遊戲即可生效。
 
-【自定义配置】
-首次启动游戏后会自动生成配置文件：
-<游戏目录>\BepInEx\config\com.local.buwenfanchen.monthlyrestock9999.cfg
-可按需修改：
-- TargetCount = 9999（目标每月补货上限）
-- MinOriginalCount = 1（仅提升原始补货量 >= 此值的物品，例如设为 5 可保持每月仅 1 件的稀有物品不变）
-- IncludeSpiritStones = false（是否同时修改灵石补货量）
+【自訂設定】
+首次啟動遊戲後會自動產生設定檔：
+<遊戲目錄>\BepInEx\config\com.local.buwenfanchen.monthlyrestock9999.cfg
+可依需求修改：
+- TargetCount = 9999（目標每月補貨上限）
+- MinOriginalCount = 1（僅提升原始補貨量 >= 此值的物品，例如設為 5 可保持每月僅 1 件的稀有物品不變）
+- IncludeSpiritStones = false（是否同時修改靈石補貨量）
 
-【更新与卸载】
-- 更新：Steam 更新工坊文件后，退出游戏重新双击“安装.bat”（或重新覆盖 MonthlyRestock9999.dll）。
-- 卸载：退出游戏后双击“卸载.bat”，或手动删除 BepInEx\plugins\MonthlyRestock9999\MonthlyRestock9999.dll 及配置文件。
+【更新與解除安裝】
+- 更新：Steam 更新工坊檔案後，退出遊戲重新雙擊「安装.bat」（或重新覆蓋 MonthlyRestock9999.dll）。
+- 解除安裝：退出遊戲後雙擊「卸载.bat」，或手動刪除 BepInEx\plugins\MonthlyRestock9999\MonthlyRestock9999.dll 及設定檔。
+
+【開源專案 / 原始碼】
+GitHub：https://github.com/jackykwandesign/worldapart-mod

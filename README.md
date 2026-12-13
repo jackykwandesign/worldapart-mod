@@ -1,5 +1,7 @@
 # Monthly Shop Restock 9999 (不問凡塵 / WorldApart)
 
+- **Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3855656764
+
 BepInEx 6 (IL2CPP) mod for **不問凡塵 (WorldApart)** (`AppID: 4209920`) that raises monthly shop restock quantities (`EVERY_MONTH` items in `TbNpcBagRule`) up to `9999` (configurable via BepInEx config, skipping Spirit Stones `itemId == 50000` by default).
 
 ## Why BepInEx 6 IL2CPP (and `table_patch` Status)
@@ -23,6 +25,7 @@ worldapart-monthly-restock-mod/
 │   ├── common.ps1                  # Steam AppID 4209920 game folder locator
 │   ├── install.ps1 / 安装.bat      # Copies DLL to <GameDir>\BepInEx\plugins\MonthlyRestock9999\
 │   ├── uninstall.ps1 / 卸载.bat    # Removes DLL and config
+│   ├── preview.jpg                 # Steam Workshop cover image (< 1 MB)
 │   ├── workshop_description.txt    # Steam Workshop page description (auto-synced into workshop.vdf)
 │   └── 使用说明.txt                # Subscriber instructions
 ├── scripts/
@@ -34,7 +37,6 @@ worldapart-monthly-restock-mod/
 ├── mod/                            # (Experimental/future) Native table_patch JSON manifest & patch
 │   ├── mod.json
 │   └── tables/tbnpcbagrule.patch.json
-├── preview.jpg                     # Steam Workshop cover image (< 1 MB)
 ├── .gitignore
 └── README.md
 ```
@@ -69,7 +71,7 @@ Uses `.NET 6+ SDK` if installed, or automatically falls back to Windows `csc.exe
 
 ## Release & Update on Steam Workshop
 
-Requires [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD). Cover image (`preview.jpg`) and description (`workshop\workshop_description.txt`) are loaded automatically.
+Requires [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD). Cover image (`workshop\preview.jpg`) and description (`workshop\workshop_description.txt`) are loaded automatically.
 
 - **First publish:** Double-click `scripts\release.bat` or run:
   ```powershell
