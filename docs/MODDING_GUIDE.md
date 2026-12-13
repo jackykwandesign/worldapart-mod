@@ -193,11 +193,24 @@ Check top-to-bottom for these four checkpoints:
 - **Traditional Chinese (繁體中文) only for all user-facing text:** Every user-facing asset and prompt — `preview.jpg`, `workshop_description.txt`, `使用說明.txt`, `安裝.bat` / `卸載.bat`, PowerShell installer messages (`common.ps1`, `install.ps1`, `uninstall.ps1`), and any in-game UI text added by the mod — must be written in **Traditional Chinese (繁體中文)**.
 - **16:9 Workshop Cover (`workshop\preview.jpg`):** Steam Workshop list cards crop thumbnails to widescreen; generate a **16:9 landscape** image (e.g. `1280 × 720`, strictly **under 1 MB**) with a centered bold Traditional Chinese title, concise feature subtitle, and clean visual badges so the mod's purpose is immediately readable even at small list thumbnail size.
 
+### End-User Description Writing Rules (`workshop_description.txt` & `使用說明.txt`)
+- **Zero engineering jargon:** Never mention internal/dev terms (`邏輯`, `步長`, `夾緊`, `區間`, `原生樣式`, `Hook`, `Harmony`, `UIStateSwitcher`). Describe only what the player clicks and gets.
+- **Positive, benefit-first framing:** Focus on what the mod gives the player — never plant worries or defensive disclaimers (avoid phrases like `不怕誤買誤賣`, `不會出錯`, or edge-case explanations).
+- **Scannable structure (standard section order):**
+  1. Title (`中文名稱 (English Name)`)
+  2. `【功能說明】` — 1-line hook + concise bullets (1–2 lines max per feature).
+  3. `【前置環境要求（必裝）】` — BepInEx 6 IL2CPP (`3814675406`).
+  4. `【自動安裝流程（推薦）】` & `【手動安裝流程】` — numbered copy-paste steps.
+  5. `【自訂設定（選用）】` — mark as optional; explain every `.cfg` key in one plain line (`Key = default（plain effect + concrete example）`).
+  6. `【更新與解除安裝】` — update & uninstall steps.
+  7. `【開源專案 / 原始碼】` — GitHub URL (plus Workshop URL in offline `使用說明.txt`).
+- **Keep user docs and dev docs separate:** Keep `workshop_description.txt` / `使用說明.txt` strictly player-facing; put technical notes, build/release commands, and Markdown-table `.cfg` parameter references in `mods/<mod-name>/README.md`.
+
 ### Installer Package Layout
 Because Steam Workshop downloads BepInEx mods to `steamapps\workshop\content\4209920\<WorkshopID>\` rather than `BepInEx\plugins\`, package `workshop/` so subscribers have both one-click and manual install paths:
 - **`common.ps1`:** Reads `HKCU:\Software\Valve\Steam` → `steamapps\libraryfolders.vdf` → `appmanifest_4209920.acf` to auto-locate `WorldApart.exe`, verifies `WorldApart` is not running, and checks for `BepInEx\core\BepInEx.Unity.IL2CPP.dll`.
 - **`install.ps1` / `安裝.bat` & `uninstall.ps1` / `卸載.bat`:** UTF-8 (`chcp 65001`) wrappers copying/removing `<ModName>.dll` in `<GameDir>\BepInEx\plugins\<ModName>\`.
-- **`workshop\使用說明.txt` & `workshop\workshop_description.txt`:** Document features, the BepInEx 6 IL2CPP prerequisite (`3814675406`), auto install (`安裝.bat`), manual install path, config keys, uninstall steps, and source repo URL.
+- **`workshop\使用說明.txt` & `workshop\workshop_description.txt`:** Follow the End-User Description Writing Rules above.
 - **`workshop\preview.jpg`:** 16:9 cover image strictly **under 1 MB**.
 
 ---
@@ -215,7 +228,7 @@ The in-game Workshop uploader only accepts native `mod.json` packs; upload `work
    - Runs `steamcmd +login <SteamUser> +workshop_build_item workshop.vdf +quit`.
    - On success, saves non-sensitive defaults (`APP_ID`, `PUBLISHED_FILE_ID`, `STEAMCMD_PATH`, `GAME_DIR`, `VISIBILITY`, `PREVIEW_FILE`) to `mods\<mod-name>\.env`.
 2. **Workshop Page Setup:**
-   - Open `https://steamcommunity.com/sharedfiles/filedetails/?id=<PUBLISHED_FILE_ID>`, link **Required Items** → `3814675406` (BepInEx 6 IL2CPP), test subscribing + running `安装.bat` from the Workshop download folder, then switch visibility to **Public (`0`)**.
+   - Open `https://steamcommunity.com/sharedfiles/filedetails/?id=<PUBLISHED_FILE_ID>`, link **Required Items** → `3814675406` (BepInEx 6 IL2CPP), test subscribing + running `安裝.bat` from the Workshop download folder, then switch visibility to **Public (`0`)**.
 3. **Subsequent Updates (`mods\<mod-name>\scripts\update.bat` / `update.ps1`):**
    - Prefills defaults from `mods\<mod-name>\.env`, enforces a non-zero `publishedfileid` (never creates a duplicate Workshop item), rebuilds, syncs `workshop_description.txt` & `preview.jpg`, updates Steam Workshop, and writes any changed defaults back to `.env`.
 
