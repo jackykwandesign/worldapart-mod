@@ -1,5 +1,7 @@
 # Batch Trade (不問凡塵 / WorldApart)
 
+- **Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3855900957
+
 BepInEx 6 (IL2CPP) mod for **不問凡塵 (WorldApart)** (`AppID: 4209920`) that streamlines NPC store and trade quantity adjustments with native-style batch buttons, `Shift`/`Ctrl` modifier hotkeys, and direct-to-cart quick trading.
 
 ## Features
@@ -56,15 +58,14 @@ To uninstall, close the game and run `workshop\卸載.bat`.
 
 After launching once, close the game and edit `<GameDir>\BepInEx\config\com.local.buwenfanchen.batchtrade.cfg`:
 
-- **`[General]`**
-  - `ShiftStep` (default `5`): quantity added/subtracted per click for `Shift` hotkey and `-5` / `+5` buttons (min `1`; button labels update automatically).
-  - `CtrlStep` (default `10`): quantity added/subtracted per click for `Ctrl` hotkey and `-10` / `+10` buttons (min `1`; takes precedence if both `Ctrl` and `Shift` are held).
-- **`[WindowBatchTrade]`**
-  - `EnableWindowModifierKeys` (default `true`): enable `Shift`/`Ctrl` modifiers on original `+` / `-` buttons.
-  - `EnableBatchButtons` (default `true`): replace the quantity row with centered `-10`, `-5`, `+5`, `+10` buttons.
-- **`[QuickTrade]`**
-  - `EnableQuickTrade` (default `true`): enable `Shift`/`Ctrl + Click` direct-to-cart bypass in `NpcDealPanel`.
-  - `QuickTradeStoreBuyOnly` (default `false`): `false` enables quick trade for buying, selling, and removing cart items; `true` restricts it to buying from NPC stores.
+| Section | Key | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `General` | `ShiftStep` | `5` | Quantity added/subtracted per click for `Shift` hotkey and `-5` / `+5` buttons (min `1`; button labels update automatically). |
+| `General` | `CtrlStep` | `10` | Quantity added/subtracted per click for `Ctrl` hotkey and `-10` / `+10` buttons (min `1`; takes precedence if both `Ctrl` and `Shift` are held). |
+| `WindowBatchTrade` | `EnableWindowModifierKeys` | `true` | Enable `Shift`/`Ctrl` modifiers on the original `+` / `-` buttons. |
+| `WindowBatchTrade` | `EnableBatchButtons` | `true` | Replace the quantity row with centered `-10`, `-5`, `+5`, `+10` buttons. |
+| `QuickTrade` | `EnableQuickTrade` | `true` | Enable `Shift`/`Ctrl + Click` direct-to-cart bypass in `NpcDealPanel`. |
+| `QuickTrade` | `QuickTradeStoreBuyOnly` | `false` | `false` enables quick trade for buying, selling, and removing cart items; `true` restricts it to buying from NPC stores. |
 
 ## Build from Source
 

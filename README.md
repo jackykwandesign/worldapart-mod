@@ -7,23 +7,19 @@ A collection of standalone **BepInEx 6 (IL2CPP)** mods and developer documentati
 | Mod | Description | Steam Workshop |
 | :--- | :--- | :--- |
 | [`mods/monthly-restock-9999`](mods/monthly-restock-9999/README.md) | Raises monthly (`EVERY_MONTH`) NPC shop restock quantities to `9999` (configurable; skips Spirit Stones by default). | [Workshop #3855656764](https://steamcommunity.com/sharedfiles/filedetails/?id=3855656764) |
-| [`mods/batch-trade`](mods/batch-trade/README.md) | Adds `-10`/`-5`/`+5`/`+10` native-style buttons and `Shift`/`Ctrl` modifiers to the quantity popup, plus `Shift`/`Ctrl + Click` direct-to-cart quick trading. | Local / Pending |
+| [`mods/batch-trade`](mods/batch-trade/README.md) | Adds `-10`/`-5`/`+5`/`+10` native-style buttons and `Shift`/`Ctrl` modifiers to the quantity popup, plus `Shift`/`Ctrl + Click` direct-to-cart quick trading. | [Workshop #3855900957](https://steamcommunity.com/sharedfiles/filedetails/?id=3855900957) |
 
 ## Repository Structure
 
-Each mod under `mods/<mod-name>/` is self-contained with its own `src/`, `workshop/`, `scripts/`, and `README.md`:
+Each mod under `mods/<mod-name>/` is self-contained — see each mod's own `README.md` for its internal file layout:
 
 ```text
 .
 ├── docs/
 │   └── MODDING_GUIDE.md          # End-to-end WorldApart modding & log inspection developer guide
 ├── mods/
-│   └── monthly-restock-9999/
-│       ├── src/                  # C# BepInEx 6 IL2CPP plugin source & .csproj
-│       ├── workshop/             # Compiled DLL, installer scripts, preview.jpg, description
-│       ├── scripts/              # build.ps1, release.ps1/.bat, update.ps1/.bat
-│       ├── mod/                  # Experimental native table_patch reference
-│       └── README.md
+│   ├── batch-trade/              # See mods/batch-trade/README.md
+│   └── monthly-restock-9999/     # See mods/monthly-restock-9999/README.md
 ├── .gitignore
 ├── LICENSE
 └── README.md

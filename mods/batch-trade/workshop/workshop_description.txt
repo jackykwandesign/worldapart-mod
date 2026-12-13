@@ -18,7 +18,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3814675406
 【自動安裝流程（推薦）】
 1. 完全退出遊戲（WorldApart.exe）。
 2. 在 Steam 創意工坊訂閱本模組，等待下載完成。
-3. 打開本模組的工坊下載目錄（Steam庫\steamapps\workshop\content\4209920\<工坊ID>\）。
+3. 打開本模組的工坊下載目錄（通常位於：Steam庫\steamapps\workshop\content\4209920\3855900957\）。
 4. 雙擊執行「安裝.bat」，腳本會自動定位遊戲目錄並將外掛安裝到 BepInEx\plugins\BatchTrade\。
 5. 重新啟動遊戲即可生效。
 
