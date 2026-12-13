@@ -7,6 +7,7 @@ A collection of standalone **BepInEx 6 (IL2CPP)** mods and developer documentati
 | Mod | Description | Steam Workshop |
 | :--- | :--- | :--- |
 | [`mods/monthly-restock-9999`](mods/monthly-restock-9999/README.md) | Raises monthly (`EVERY_MONTH`) NPC shop restock quantities to `9999` (configurable; skips Spirit Stones by default). | [Workshop #3855656764](https://steamcommunity.com/sharedfiles/filedetails/?id=3855656764) |
+| [`mods/batch-trade`](mods/batch-trade/README.md) | Adds `-10`/`-5`/`+5`/`+10` native-style buttons and `Shift`/`Ctrl` modifiers to the quantity popup, plus `Shift`/`Ctrl + Click` direct-to-cart quick trading. | Local / Pending |
 
 ## Repository Structure
 

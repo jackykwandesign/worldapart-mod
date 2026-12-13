@@ -1,0 +1,37 @@
+﻿param([string]$GameDir)
+$ErrorActionPreference = 'Stop'
+
+try {
+  . (Join-Path $PSScriptRoot 'common.ps1')
+  Confirm-GameStopped
+
+  $game = Find-WorldApart $GameDir
+  Confirm-WorldApart $game
+
+  $pluginFolder = Join-Path $game 'BepInEx\plugins\BatchTrade'
+  $dll = Join-Path $pluginFolder 'BatchTrade.dll'
+  if (Test-Path -LiteralPath $dll -PathType Leaf) {
+    Remove-Item -LiteralPath $dll -Force
+    Write-Host ("已移除插件：{0}" -f $dll)
+  } else {
+    Write-Host '未检测到已安装的 BatchTrade.dll。'
+  }
+
+  if (Test-Path -LiteralPath $pluginFolder -PathType Container) {
+    $remaining = Get-ChildItem -LiteralPath $pluginFolder -Force
+    if ($remaining.Count -eq 0) {
+      Remove-Item -LiteralPath $pluginFolder -Force
+    }
+  }
+
+  $cfg = Join-Path $game 'BepInEx\config\com.local.buwenfanchen.batchtrade.cfg'
+  if (Test-Path -LiteralPath $cfg -PathType Leaf) {
+    Remove-Item -LiteralPath $cfg -Force
+    Write-Host ("已移除配置：{0}" -f $cfg)
+  }
+
+  Write-Host '卸载完成。' -ForegroundColor Green
+} catch {
+  Write-Host ('卸载未完成：' + $_.Exception.Message) -ForegroundColor Red
+  exit 1
+}

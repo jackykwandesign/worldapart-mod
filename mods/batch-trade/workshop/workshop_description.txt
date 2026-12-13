@@ -1,0 +1,50 @@
+批量快捷交易 (Batch Trade)
+
+【功能說明】
+優化商店與 NPC 交易流程，支援彈窗批量增減與快捷鍵直接加入交易欄：
+1. 數量調整視窗批量操作：
+   - 支援在原有的「+ / -」按鈕上按住 Shift + 點擊增減 5、按住 Ctrl + 點擊增減 10（長按連發亦同步支援）。
+   - 沿用遊戲原生按鈕樣式，在數量列新增「-10」「-5」「+5」「+10」按鈕，與原有「-」「+」共用同一調整邏輯，並自動夾緊在 [1, 最大數量] 區間內。
+2. 商店快捷加入購物車：
+   - 在商店 / 交易介面直接按住 Shift + 點擊（移動 5 個）或 Ctrl + 點擊（移動 10 個）物品，跳過數量彈窗直接移入交易欄。
+   - 剩餘數量不足時自動夾緊為現有數量（例如僅剩 2 個時使用 Shift/Ctrl 點擊僅移入 2 個）；僅剩 1 個時無論是否按住快捷鍵皆直接跳過彈窗。
+   - 仍保留原有的裝備中法寶/未解鎖物品限制提示，最終仍需點擊原版「確認（Space）」按鈕完成結算。
+
+【前置環境要求（必裝）】
+本模組依賴 BepInEx 6 (IL2CPP) 環境，請先安裝適配環境：
+https://steamcommunity.com/sharedfiles/filedetails/?id=3814675406
+如已安裝 BepInEx 6 IL2CPP 且其他 BepInEx 模組正常運作，無需重複安裝。
+
+【自動安裝流程（推薦）】
+1. 完全退出遊戲（WorldApart.exe）。
+2. 在 Steam 創意工坊訂閱本模組，等待下載完成。
+3. 打開本模組的工坊下載目錄（Steam庫\steamapps\workshop\content\4209920\<工坊ID>\）。
+4. 雙擊執行「安装.bat」，腳本會自動定位遊戲目錄並將外掛安裝到 BepInEx\plugins\BatchTrade\。
+5. 重新啟動遊戲即可生效。
+
+【手動安裝流程】
+1. 完全退出遊戲。
+2. 在 Steam 遊戲庫右鍵《不問凡塵》→ 管理 → 瀏覽本機檔案，打開遊戲根目錄。
+3. 在遊戲根目錄的 BepInEx\plugins\ 下新建資料夾 BatchTrade。
+4. 將工坊下載目錄中的 BatchTrade.dll 複製到：
+   <遊戲目錄>\BepInEx\plugins\BatchTrade\BatchTrade.dll
+5. 啟動遊戲即可生效。
+
+【自訂設定】
+首次啟動遊戲後會自動產生設定檔：
+<遊戲目錄>\BepInEx\config\com.local.buwenfanchen.batchtrade.cfg
+可依需求修改：
+- ShiftStep = 5（Shift 快捷鍵與 -5/+5 按鈕步長）
+- CtrlStep = 10（Ctrl 快捷鍵與 -10/+10 按鈕步長）
+- EnableWindowModifierKeys = true（是否啟用原版 +/- 按鈕的 Shift/Ctrl 快捷鍵）
+- EnableBatchButtons = true（是否在數量彈窗新增 -10/-5/+5/+10 按鈕）
+- SymmetricLeftOrder = true（左側按鈕排列順序：true 為 [-10][-5][-]，false 為 [-5][-10][-]）
+- EnableQuickTrade = true（是否啟用交易介面 Shift/Ctrl 直接移入交易欄）
+- QuickTradeStoreBuyOnly = false（false 同時支援買入/賣出/退回；true 僅限從 NPC 商店買入）
+
+【更新與解除安裝】
+- 更新：Steam 更新工坊檔案後，退出遊戲重新雙擊「安装.bat」（或重新覆蓋 BatchTrade.dll）。
+- 解除安裝：退出遊戲後雙擊「卸载.bat」，或手動刪除 BepInEx\plugins\BatchTrade\BatchTrade.dll 及設定檔。
+
+【開源專案 / 原始碼】
+GitHub：https://github.com/jackykwandesign/worldapart-mod
