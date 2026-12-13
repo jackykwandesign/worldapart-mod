@@ -1,0 +1,36 @@
+每月商店补货 9999 (Monthly Shop Restock 9999)
+
+【功能说明】
+将所有 NPC / 商店每月刷新（EVERY_MONTH）的商品补货上限提升至 9999（默认跳过灵石 itemId=50000，保留原有的 100000/200000）。
+基于 BepInEx 6 IL2CPP 运行时生效，支持现有存档（推进 1 个月后生效），并兼容其他模组新增或修改的商店商品。
+
+【前置环境要求（必装）】
+本模组需要已安装 BepInEx 6 (IL2CPP) 适配环境：
+https://steamcommunity.com/sharedfiles/filedetails/?id=3814675406
+已经安装并能正常使用 BepInEx 模组的玩家无需重复安装。
+
+【自动安装流程（推荐）】
+1. 完全退出游戏（WorldApart.exe）。
+2. 在 Steam 创意工坊订阅本模组，打开本模组的工坊下载目录（steamapps\workshop\content\4209920\<作品ID>\）。
+3. 双击运行“安装.bat”，程序会自动查找游戏目录并安装 MonthlyRestock9999.dll。
+4. 启动游戏，推进 1 个月即可看到商店补货提升至 9999。
+
+【手动安装流程】
+1. 完全退出游戏。
+2. 在 Steam 游戏库右键《不问凡尘》→ 管理 → 浏览本地文件。
+3. 将 MonthlyRestock9999.dll 复制到：
+   <游戏目录>\BepInEx\plugins\MonthlyRestock9999\MonthlyRestock9999.dll
+4. 启动游戏即可生效。
+
+【自定义配置】
+首次运行游戏后，会生成配置文件：
+<游戏目录>\BepInEx\config\com.local.buwenfanchen.monthlyrestock9999.cfg
+可修改：
+- TargetCount = 9999（目标每月补货数量）
+- MinOriginalCount = 1（仅提升原始补货量 >= 此值的物品，例如设为 5 可保持每月仅 1 件的稀有物品不变）
+- IncludeSpiritStones = false（是否修改灵石补货量）
+
+【更新与卸载】
+- 更新：Steam 更新本模组后，退出游戏再次运行“安装.bat”（或手动覆盖 DLL）。
+- 自动卸载：退出游戏后双击“卸载.bat”。
+- 手动卸载：退出游戏后删除 BepInEx\plugins\MonthlyRestock9999\MonthlyRestock9999.dll（及可选删除 BepInEx\config\com.local.buwenfanchen.monthlyrestock9999.cfg）。

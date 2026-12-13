@@ -1,0 +1,12 @@
+# Ignore build artifacts, temp files, and extracted game assets
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+scratch/
+src/bin/
+src/obj/
+*.bundle
+tbnpcbagrule.raw.json
+workshop.vdf
+.env

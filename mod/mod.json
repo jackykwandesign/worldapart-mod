@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 5,
+  "modId": "monthly_restock_9999",
+  "title": "Monthly Shop Restock 9999 (每月商店补货9999)",
+  "author": "YourName",
+  "version": "1.0.0",
+  "priority": 0,
+  "publishedFileId": 0,
+  "units": [
+    {
+      "unitId": "tbnpcbagrule_patch",
+      "type": "table_patch",
+      "root": "tables"
+    }
+  ]
+}
