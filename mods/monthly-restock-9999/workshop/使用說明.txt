@@ -1,0 +1,41 @@
+每月商店補貨 9999 (Monthly Shop Restock 9999) — 使用說明
+
+【功能說明】
+讓各處商店與 NPC 每月補貨不再缺貨，一次買足所需材料！
+
+- 所有每月刷新的商店與 NPC 商品，補貨數量直接提升至 9999。
+- 支援現有存檔，安裝後推進 1 個月即會按新數量補貨，同時適用其他模組新增的商店商品。
+- 預設保留商店原本的靈石儲備數量（10 萬 / 20 萬）。
+
+【建議配套 Mod 使用】
+- 批量快捷交易 (Batch Trade)：彈窗新增「-10」「-5」「+5」「+10」按鈕，並支援 Shift / Ctrl 一鍵批量加入交易欄，搭配 9999 補貨採購超省力！
+  https://steamcommunity.com/sharedfiles/filedetails/?id=3855900957
+
+【前置環境】
+需要 BepInEx 6 (IL2CPP) 環境（Steam 創意工坊前置 ID: 3814675406）。
+
+【自動安裝（推薦）】
+1. 完全退出遊戲（WorldApart.exe）。
+2. 雙擊本目錄中的「安裝.bat」。
+3. 重新啟動遊戲，推進 1 個月後商店即會按 9999 補貨。
+
+【手動安裝】
+1. 完全退出遊戲。
+2. 將 MonthlyRestock9999.dll 複製到：
+   <遊戲目錄>\BepInEx\plugins\MonthlyRestock9999\MonthlyRestock9999.dll
+3. 啟動遊戲即可生效。
+
+【自訂設定（選用）】
+首次啟動遊戲後會自動產生設定檔（請先退出遊戲再修改）：
+<遊戲目錄>\BepInEx\config\com.local.buwenfanchen.monthlyrestock9999.cfg
+
+- TargetCount = 9999（每月補貨的目標數量，可自行調整如 999、5000 等）
+- MinOriginalCount = 1（只提升原本補貨數量達此值以上的商品；例如設為 5，就能讓原本每月只賣 1 件的稀有物品維持原樣）
+- IncludeSpiritStones = false（是否連同靈石補貨數量一起修改，預設 false 保留商店原本的大量靈石）
+
+【解除安裝】
+完全退出遊戲後，雙擊「卸載.bat」，或手動刪除 BepInEx\plugins\MonthlyRestock9999\ 與上述 .cfg 檔案。
+
+【創意工坊 & 開源原始碼】
+Steam 創意工坊：https://steamcommunity.com/sharedfiles/filedetails/?id=3855656764
+GitHub：https://github.com/jackykwandesign/worldapart-mod

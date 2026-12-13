@@ -22,19 +22,19 @@
       if (Test-Path -LiteralPath (Join-Path $candidate 'WorldApart.exe') -PathType Leaf) { return $candidate }
     }
   }
-  $entered = Read-Host '未找到游戏目录，请输入包含 WorldApart.exe 的游戏路径'
+  $entered = Read-Host '未找到遊戲目錄，請輸入包含 WorldApart.exe 的遊戲路徑'
   if (!$entered) { return $null }
   return $entered.Trim().Trim('"')
 }
 
 function Confirm-WorldApart([string]$path) {
   if (!$path -or !(Test-Path -LiteralPath (Join-Path $path 'WorldApart.exe') -PathType Leaf)) {
-    throw '游戏目录不正确，未找到 WorldApart.exe。'
+    throw '遊戲目錄不正確，未找到 WorldApart.exe。'
   }
 }
 
 function Confirm-GameStopped {
   if (Get-Process -Name WorldApart -ErrorAction SilentlyContinue) {
-    throw '请先完全退出游戏，再运行此程序。'
+    throw '請先完全退出遊戲，再執行此程式。'
   }
 }

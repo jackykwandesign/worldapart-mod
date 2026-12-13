@@ -9,7 +9,7 @@ BepInEx 6 (IL2CPP) mod for **不問凡塵 (WorldApart)** (`AppID: 4209920`) that
 - **Dynamic & Mod-Compatible:** Hooks `Game.ConfigManager.PublishTables`, `LubanDatas.data.NpcBagRule.GetPreparedSupply`, and `LubanDatas.NpcSupplyItem.get_count` at runtime, so it works on existing saves and also applies to modded NPCs/items added by other mods without regenerating static JSON tables.
 - **Note on Native `table_patch` (`mod/` folder — may work one day):**
   *WorldApart* includes an experimental `table_patch` backend (`Game.Mod.ModTablePatcher` / `ModConfigOverlay`) in `GameAssembly.dll`, and this repo preserves the generated patch in `mod/tables/tbnpcbagrule.patch.json` + `scripts/build_patch.ps1`.
-  However, in the current game build, toggling a mod in the in-game **模组 (Mods)** UI (`UgcCinePanel.ToggleMod`) only updates `MOD_DISABLED_PACKAGES_V1` and **never adds `table_patch` units to `MOD_ENABLED_ENTRIES_V2`**, which `ModRegistry.ActiveUnits(ModUnitType.TablePatch)` requires. As a result, native `table_patch` mods do not activate for Workshop subscribers today, though **`table_patch` may work one day** if the developers wire `table_patch` activation into the Mods UI in a future update.
+  However, in the current game build, toggling a mod in the in-game **模組 (Mods)** UI (`UgcCinePanel.ToggleMod`) only updates `MOD_DISABLED_PACKAGES_V1` and **never adds `table_patch` units to `MOD_ENABLED_ENTRIES_V2`**, which `ModRegistry.ActiveUnits(ModUnitType.TablePatch)` requires. As a result, native `table_patch` mods do not activate for Workshop subscribers today, though **`table_patch` may work one day** if the developers wire `table_patch` activation into the Mods UI in a future update.
 
 ---
 
@@ -23,11 +23,11 @@ monthly-restock-9999/
 ├── workshop/                       # Ready-to-upload Steam Workshop content folder
 │   ├── MonthlyRestock9999.dll      # Compiled plugin
 │   ├── common.ps1                  # Steam AppID 4209920 game folder locator
-│   ├── install.ps1 / 安装.bat      # Copies DLL to <GameDir>\BepInEx\plugins\MonthlyRestock9999\
-│   ├── uninstall.ps1 / 卸载.bat    # Removes DLL and config
-│   ├── preview.jpg                 # Steam Workshop cover image (< 1 MB)
+│   ├── install.ps1 / 安裝.bat      # Copies DLL to <GameDir>\BepInEx\plugins\MonthlyRestock9999\
+│   ├── uninstall.ps1 / 卸載.bat    # Removes DLL and config
+│   ├── preview.jpg                 # Steam Workshop cover image (16:9, < 1 MB)
 │   ├── workshop_description.txt    # Steam Workshop page description (auto-synced into workshop.vdf)
-│   └── 使用说明.txt                # Subscriber instructions
+│   └── 使用說明.txt                # Subscriber instructions
 ├── scripts/
 │   ├── build.ps1                   # Builds MonthlyRestock9999.dll (uses dotnet SDK or Windows csc.exe fallback)
 │   ├── release.ps1 / release.bat   # Initial publish (or update) to Steam Workshop via SteamCMD
@@ -37,7 +37,6 @@ monthly-restock-9999/
 ├── mod/                            # (Experimental/future) Native table_patch JSON manifest & patch
 │   ├── mod.json
 │   └── tables/tbnpcbagrule.patch.json
-├── .gitignore
 └── README.md
 ```
 
@@ -48,18 +47,20 @@ monthly-restock-9999/
 Requires **BepInEx 6 (IL2CPP)** installed in your **不問凡塵 (WorldApart)** game directory.
 
 1. Close the game (`WorldApart.exe`).
-2. Run `workshop\安装.bat` (or copy `workshop\MonthlyRestock9999.dll` into `<GameDir>\BepInEx\plugins\MonthlyRestock9999\`).
+2. Run `workshop\安裝.bat` (or copy `workshop\MonthlyRestock9999.dll` into `<GameDir>\BepInEx\plugins\MonthlyRestock9999\`).
 3. Launch the game. Monthly shop restocks will apply on the next month rollover.
 
-To uninstall, close the game and run `workshop\卸载.bat`.
+To uninstall, close the game and run `workshop\卸載.bat`.
 
 ## Configuration
 
-After launching once, edit `<GameDir>\BepInEx\config\com.local.buwenfanchen.monthlyrestock9999.cfg`:
+After launching once, close the game and edit `<GameDir>\BepInEx\config\com.local.buwenfanchen.monthlyrestock9999.cfg`:
 
-- `TargetCount` (default `9999`): target monthly restock quantity.
-- `MinOriginalCount` (default `1`): only boost items whose original restock quantity is `>=` this value (e.g. set to `5` to leave `1`/month uniques unchanged).
-- `IncludeSpiritStones` (default `false`): whether to modify Spirit Stones (`itemId == 50000`, which already restock `100000`/`200000`).
+| Section | Key | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `General` | `TargetCount` | `9999` | Target monthly restock quantity for NPC/shop items. |
+| `General` | `MinOriginalCount` | `1` | Only boost items whose original restock quantity is `>=` this value (e.g. set to `5` to leave `1`/month uniques unchanged). |
+| `General` | `IncludeSpiritStones` | `false` | Whether to also modify Spirit Stones (`itemId == 50000`, which already restock `100000`/`200000`). |
 
 ## Build from Source
 

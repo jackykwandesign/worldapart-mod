@@ -77,9 +77,9 @@ $requiredFiles = @(
   "common.ps1",
   "install.ps1",
   "uninstall.ps1",
-  "安装.bat",
-  "卸载.bat",
-  "使用说明.txt"
+  "安裝.bat",
+  "卸載.bat",
+  "使用說明.txt"
 )
 foreach ($f in $requiredFiles) {
   $fp = Join-Path $WorkshopDir $f
@@ -143,7 +143,7 @@ $descriptionText = ""
 if (Test-Path -LiteralPath $DescPath -PathType Leaf) {
   $descriptionText = (Get-Content -LiteralPath $DescPath -Raw -Encoding UTF8).Trim()
 } else {
-  $descriptionText = "将所有 NPC / 商店每月刷新商品补货量提升至 9999（默认跳过灵石）。需要 BepInEx 6 IL2CPP 环境，订阅后运行目录中的 安装.bat 即可。"
+  $descriptionText = "將所有 NPC / 商店每月刷新的商品補貨數量提升至 9999（預設保留原本的靈石數量）。需要 BepInEx 6 IL2CPP 環境，訂閱後執行目錄中的 安裝.bat 即可。"
 }
 
 $vdfLines = @(
@@ -208,6 +208,6 @@ if ($updatedVdf -match '"publishedfileid"\s*"(\d+)"' -and $Matches[1] -ne "0") {
   Write-Host ("URL: https://steamcommunity.com/sharedfiles/filedetails/?id={0}" -f $newId) -ForegroundColor Green
   Write-Host ("Saved non-sensitive defaults to: {0}" -f $EnvPath) -ForegroundColor Cyan
   if ($effectiveVis -eq 2) {
-    Write-Host "Note: Visibility is set to Hidden (2). Verify subscribing & 安装.bat, then switch to Public (0) on Steam or re-run with -Visibility 0." -ForegroundColor Yellow
+    Write-Host "Note: Visibility is set to Hidden (2). Verify subscribing & 安裝.bat, then switch to Public (0) on Steam or re-run with -Visibility 0." -ForegroundColor Yellow
   }
 }

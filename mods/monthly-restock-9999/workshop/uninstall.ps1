@@ -12,9 +12,9 @@ try {
   $dll = Join-Path $pluginFolder 'MonthlyRestock9999.dll'
   if (Test-Path -LiteralPath $dll -PathType Leaf) {
     Remove-Item -LiteralPath $dll -Force
-    Write-Host ("已移除插件：{0}" -f $dll)
+    Write-Host ("已移除外掛：{0}" -f $dll)
   } else {
-    Write-Host '未检测到已安装的 MonthlyRestock9999.dll。'
+    Write-Host '未偵測到已安裝的 MonthlyRestock9999.dll。'
   }
 
   if (Test-Path -LiteralPath $pluginFolder -PathType Container) {
@@ -27,11 +27,11 @@ try {
   $cfg = Join-Path $game 'BepInEx\config\com.local.buwenfanchen.monthlyrestock9999.cfg'
   if (Test-Path -LiteralPath $cfg -PathType Leaf) {
     Remove-Item -LiteralPath $cfg -Force
-    Write-Host ("已移除配置：{0}" -f $cfg)
+    Write-Host ("已移除設定：{0}" -f $cfg)
   }
 
-  Write-Host '卸载完成。' -ForegroundColor Green
+  Write-Host '解除安裝完成。' -ForegroundColor Green
 } catch {
-  Write-Host ('卸载未完成：' + $_.Exception.Message) -ForegroundColor Red
+  Write-Host ('解除安裝未完成：' + $_.Exception.Message) -ForegroundColor Red
   exit 1
 }

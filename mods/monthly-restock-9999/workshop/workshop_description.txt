@@ -1,9 +1,15 @@
 每月商店補貨 9999 (Monthly Shop Restock 9999)
 
 【功能說明】
-將所有 NPC / 商店每月刷新（EVERY_MONTH）的商品補貨數量上限提升至 9999，方便每月批量購買。
-- 預設跳過靈石（itemId = 50000，保留原有的 100000 / 200000）。
-- 基於 BepInEx 6 IL2CPP 執行時期動態生效：支援現有存檔（過月刷新後生效），也自動相容其他模組新增或修改的商店商品。
+讓各處商店與 NPC 每月補貨不再缺貨，一次買足所需材料！
+
+- 所有每月刷新的商店與 NPC 商品，補貨數量直接提升至 9999。
+- 支援現有存檔，安裝後推進 1 個月即會按新數量補貨，同時適用其他模組新增的商店商品。
+- 預設保留商店原本的靈石儲備數量（10 萬 / 20 萬）。
+
+【建議配套 Mod 使用】
+- 批量快捷交易 (Batch Trade)：彈窗新增「-10」「-5」「+5」「+10」按鈕，並支援 Shift / Ctrl 一鍵批量加入交易欄，搭配 9999 補貨採購超省力！
+  https://steamcommunity.com/sharedfiles/filedetails/?id=3855900957
 
 【前置環境要求（必裝）】
 本模組依賴 BepInEx 6 (IL2CPP) 環境，請先安裝適配環境：
@@ -14,8 +20,8 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3814675406
 1. 完全退出遊戲（WorldApart.exe）。
 2. 在 Steam 創意工坊訂閱本模組，等待下載完成。
 3. 打開本模組的工坊下載目錄（通常位於：Steam庫\steamapps\workshop\content\4209920\3855656764\）。
-4. 雙擊執行「安装.bat」，腳本會自動定位遊戲目錄並將外掛安裝到 BepInEx\plugins\MonthlyRestock9999\。
-5. 重新啟動遊戲，進入存檔並推進 1 個月後，商店商品即會按 9999 補貨。
+4. 雙擊執行「安裝.bat」，腳本會自動定位遊戲目錄並將外掛安裝到 BepInEx\plugins\MonthlyRestock9999\。
+5. 重新啟動遊戲，進入存檔推進 1 個月後，商店商品即會按 9999 補貨。
 
 【手動安裝流程】
 1. 完全退出遊戲。
@@ -25,17 +31,17 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3814675406
    <遊戲目錄>\BepInEx\plugins\MonthlyRestock9999\MonthlyRestock9999.dll
 5. 啟動遊戲即可生效。
 
-【自訂設定】
-首次啟動遊戲後會自動產生設定檔：
+【自訂設定（選用）】
+首次啟動遊戲後會自動產生設定檔（請先退出遊戲再修改）：
 <遊戲目錄>\BepInEx\config\com.local.buwenfanchen.monthlyrestock9999.cfg
-可依需求修改：
-- TargetCount = 9999（目標每月補貨上限）
-- MinOriginalCount = 1（僅提升原始補貨量 >= 此值的物品，例如設為 5 可保持每月僅 1 件的稀有物品不變）
-- IncludeSpiritStones = false（是否同時修改靈石補貨量）
+
+- TargetCount = 9999（每月補貨的目標數量，可自行調整如 999、5000 等）
+- MinOriginalCount = 1（只提升原本補貨數量達此值以上的商品；例如設為 5，就能讓原本每月只賣 1 件的稀有物品維持原樣）
+- IncludeSpiritStones = false（是否連同靈石補貨數量一起修改，預設 false 保留商店原本的大量靈石）
 
 【更新與解除安裝】
-- 更新：Steam 更新工坊檔案後，退出遊戲重新雙擊「安装.bat」（或重新覆蓋 MonthlyRestock9999.dll）。
-- 解除安裝：退出遊戲後雙擊「卸载.bat」，或手動刪除 BepInEx\plugins\MonthlyRestock9999\MonthlyRestock9999.dll 及設定檔。
+- 更新：Steam 更新工坊檔案後，退出遊戲重新雙擊「安裝.bat」（或重新覆蓋 MonthlyRestock9999.dll）。
+- 解除安裝：退出遊戲後雙擊「卸載.bat」，或手動刪除 BepInEx\plugins\MonthlyRestock9999\MonthlyRestock9999.dll 及設定檔。
 
 【開源專案 / 原始碼】
 GitHub：https://github.com/jackykwandesign/worldapart-mod

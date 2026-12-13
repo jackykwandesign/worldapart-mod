@@ -11,6 +11,10 @@
 - 在商店或背包直接按住 Shift + 點擊物品（一次放 5 個）或 Ctrl + 點擊物品（一次放 10 個），不用跳出彈窗就直接加入交易欄。
 - 選完所有物品後，再按「確認（Space）」一次結帳。
 
+【建議配套 Mod 使用】
+- 每月商店補貨 9999 (Monthly Shop Restock 9999)：商店與 NPC 每月補貨數量直接提升至 9999，搭配本模組採購更順手！
+  https://steamcommunity.com/sharedfiles/filedetails/?id=3855656764
+
 【前置環境】
 需要 BepInEx 6 (IL2CPP) 環境（Steam 創意工坊前置 ID: 3814675406）。
 
