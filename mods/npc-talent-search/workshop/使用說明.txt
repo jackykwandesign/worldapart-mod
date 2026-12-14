@@ -49,5 +49,6 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3814675406
 - 更新：Steam 更新工坊檔案後，退出遊戲重新雙擊「安裝.bat」（或重新覆蓋 NpcTalentSearch.dll）。
 - 解除安裝：退出遊戲後雙擊「卸載.bat」，或手動刪除 BepInEx\plugins\NpcTalentSearch\NpcTalentSearch.dll 及設定檔。
 
-【開源專案 / 原始碼】
+【創意工坊 & 開源原始碼】
+Steam 創意工坊：https://steamcommunity.com/sharedfiles/filedetails/?id=3856297049
 GitHub：https://github.com/jackykwandesign/worldapart-mod

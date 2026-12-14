@@ -14,7 +14,7 @@ Standalone `尋才` panel to search all living NPCs by town & talents.
 | **Version** | `1.0.0` |
 | **Runtime** | BepInEx 6 (IL2CPP) / `.NET 6.0` |
 | **Prerequisites** | BepInEx 6 IL2CPP ([Workshop #3814675406](https://steamcommunity.com/sharedfiles/filedetails/?id=3814675406)) |
-| **Steam Workshop** | Unpublished (`publishedfileid = 0` until first `scripts\release.bat` run) |
+| **Steam Workshop** | [Workshop #3856297049](https://steamcommunity.com/sharedfiles/filedetails/?id=3856297049) |
 
 ---
 

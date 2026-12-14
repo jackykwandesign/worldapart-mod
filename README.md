@@ -8,7 +8,7 @@ A collection of standalone **BepInEx 6 (IL2CPP)** mods and developer documentati
 | :--- | :--- | :--- |
 | [`mods/monthly-restock-9999`](mods/monthly-restock-9999/README.md) | Raises monthly (`EVERY_MONTH`) NPC shop restock quantities to `9999` (configurable; skips Spirit Stones by default). | [Workshop #3855656764](https://steamcommunity.com/sharedfiles/filedetails/?id=3855656764) |
 | [`mods/batch-trade`](mods/batch-trade/README.md) | Adds `-10`/`-5`/`+5`/`+10` native-style buttons and `Shift`/`Ctrl` modifiers to the quantity popup, plus `Shift`/`Ctrl + Click` direct-to-cart quick trading. | [Workshop #3855900957](https://steamcommunity.com/sharedfiles/filedetails/?id=3855900957) |
-| [`mods/npc-talent-search`](mods/npc-talent-search/README.md) | Adds a standalone `尋才` navbar tab (next to `同道`) and `F7` hotkey to search all living NPCs by town, multi-select talents (sorted by quality), and name, reusing native `同道` cards. | *(Ready to publish)* |
+| [`mods/npc-talent-search`](mods/npc-talent-search/README.md) | Adds a standalone `尋才` navbar tab (next to `同道`) and `F7` hotkey to search all living NPCs by town, multi-select talents (sorted by quality), and name, reusing native `同道` cards. | [Workshop #3856297049](https://steamcommunity.com/sharedfiles/filedetails/?id=3856297049) |
 
 ## Repository Structure
 
