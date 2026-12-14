@@ -150,7 +150,7 @@ If `dotnet` SDK is not installed, keep `Plugin.cs` C# 5 compatible (e.g., `strin
 - `<GameDir>\BepInEx\interop\Il2Cppmscorlib.dll`, `A1Framework.dll`, `Game.dll`, `Luban.Runtime.dll`
 - *Additional refs for UI/Input mods:* `Il2CppSystem.dll`, `Il2CppSystem.Core.dll`, `A1GUI.dll`, `UnityEngine.CoreModule.dll`, `UnityEngine.UI.dll`, `UnityEngine.UIModule.dll`, `UnityEngine.TextRenderingModule.dll`, `Unity.TextMeshPro.dll`, `Unity.InputSystem.dll`, `UnityEngine.InputModule.dll`, `UnityEngine.InputLegacyModule.dll`. Note that `UnityEngine.CoreModule.dll` has a self-referencing `AssemblyRef` that breaks legacy `csc.exe` (`CS0008`); copy `mods/batch-trade/scripts/build.ps1` to auto-sanitize compile-time refs into git-ignored `src\obj\csc-refs\` using `Mono.Cecil`.
 
-Verify the output DLL's references with `Mono.Cecil` to confirm it references `System.Private.CoreLib 6.0.0.0` (pure `.NET 6`, no `.NET Framework 4.0` references).
+Verify the output DLL's references with `Mono.Cecil` to confirm it references `System.Private.CoreLib 6.0.0.0` (pure `.NET 6`, no `.NET Framework 4.0` references). Both `.csproj` (`<Deterministic>true</Deterministic>`) and `build.ps1` (`Set-DeterministicPe`, which stamps PE `TimeDateStamp` and the `.NET #GUID` MVID from the DLL's SHA-256 hash) keep repeated builds byte-for-byte identical when source hasn't changed.
 
 ### Local Install & Test
 1. Close `WorldApart.exe` completely (never overwrite DLLs while running).

@@ -8,6 +8,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
     <GameDir Condition="'$(GameDir)' == ''">D:\SteamLibrary\steamapps\common\A1</GameDir>
   </PropertyGroup>
 

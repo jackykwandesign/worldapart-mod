@@ -64,4 +64,51 @@ if (-not $ForceCsc -and $null -ne $dotnetCmd) {
   if ($LASTEXITCODE -ne 0) { throw "csc.exe compilation failed with exit code $LASTEXITCODE" }
 }
 
+# Stamp PE TimeDateStamp & .NET #GUID MVID deterministically from the compiled bytes
+# so identical source produces byte-for-byte identical DLLs even with legacy csc.exe.
+function Set-DeterministicPe([string]$dllPath) {
+  $bytes = [IO.File]::ReadAllBytes($dllPath)
+  $peOff = [BitConverter]::ToInt32($bytes, 0x3C)
+  $tsOff = $peOff + 8
+
+  # Locate .NET metadata header ("BSJB") and its #GUID stream (MVID = first 16 bytes)
+  $mvidOff = -1
+  for ($i = 0; $i -lt $bytes.Length - 16; $i++) {
+    if ($bytes[$i] -eq 0x42 -and $bytes[$i+1] -eq 0x53 -and $bytes[$i+2] -eq 0x4A -and $bytes[$i+3] -eq 0x42) {
+      $verLen = [BitConverter]::ToInt32($bytes, $i + 12)
+      $p = $i + 16 + $verLen
+      if (($p % 4) -ne 0) { $p += (4 - ($p % 4)) }
+      $numStreams = [BitConverter]::ToUInt16($bytes, $p + 2)
+      $p += 4
+      for ($s = 0; $s -lt $numStreams; $s++) {
+        $sOff = [BitConverter]::ToInt32($bytes, $p)
+        $p += 8
+        $nameStart = $p
+        while ($bytes[$p] -ne 0) { $p++ }
+        $sName = [Text.Encoding]::ASCII.GetString($bytes, $nameStart, $p - $nameStart)
+        $p++
+        if (($p % 4) -ne 0) { $p += (4 - ($p % 4)) }
+        if ($sName -eq '#GUID') { $mvidOff = $i + $sOff; break }
+      }
+      break
+    }
+  }
+
+  for ($k = 0; $k -lt 4; $k++) { $bytes[$tsOff + $k] = 0 }
+  if ($mvidOff -ge 0) {
+    for ($k = 0; $k -lt 16; $k++) { $bytes[$mvidOff + $k] = 0 }
+  }
+
+  $sha = [Security.Cryptography.SHA256]::Create()
+  $hash = $sha.ComputeHash($bytes)
+  $sha.Dispose()
+
+  [Array]::Copy($hash, 0, $bytes, $tsOff, 4)
+  if ($mvidOff -ge 0) {
+    [Array]::Copy($hash, 4, $bytes, $mvidOff, 16)
+  }
+  [IO.File]::WriteAllBytes($dllPath, $bytes)
+}
+
+Set-DeterministicPe $OutDll
 Write-Host ("Built: {0} ({1} bytes)" -f $OutDll, (Get-Item -LiteralPath $OutDll).Length) -ForegroundColor Green
