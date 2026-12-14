@@ -1,0 +1,54 @@
+全境尋才・天賦檢索 (NPC Talent Search)
+
+【功能說明】
+一鍵按天賦搜尋目前存檔中的所有修士，輕鬆找到心儀的紅金天賦與同道人選！
+
+1. 選單新增「尋才」分頁與快捷鍵
+- 打開選單後，在頂部導覽列「同道」旁新增獨立的「尋才」分頁（尚未解鎖同道前也可提前使用）。
+- 遊戲中隨時按 F7 即可直接開啟或關閉尋才介面（快捷鍵可在設定檔自訂）。
+
+2. 多條件即時篩選與排序
+- 城鎮篩選：依目前存檔中各城鎮與宗門即時篩選，並顯示各地修士人數。
+- 多選天賦標籤：清單依紅、金、紫、藍、綠品質由高到低排序，顯示每個天賦目前持有的人數，支援輸入名稱或效果關鍵字快速查找；已選標籤以膠囊顯示，選取多個時可勾選「同時符合」。
+- 含未激活修士：預設勾選以搜尋全境修士，取消勾選可只看目前已登場的修士。
+- 修士名稱搜尋與排序：支援依修士名稱即時篩選，並可依「修為境界」、「天賦品質」或「好感度」由高到低排序。
+
+3. 一鍵查看詳情與地圖定位拜訪
+- 搜尋結果直接以同道卡片呈現，滑鼠移到天賦標籤即可查看完整效果與解鎖條件。
+- 點擊「詳情」可開啟完整人物介面，並使用「上一位 / 下一位」連續瀏覽本次搜尋結果；點擊「拜訪」可直接在地圖定位該修士所在位置。
+
+【前置環境要求（必裝）】
+本模組依賴 BepInEx 6 (IL2CPP) 環境，請先安裝適配環境：
+https://steamcommunity.com/sharedfiles/filedetails/?id=3814675406
+如已安裝 BepInEx 6 IL2CPP 且其他 BepInEx 模組正常運作，無需重複安裝。
+
+【自動安裝流程（推薦）】
+1. 完全退出遊戲（WorldApart.exe）。
+2. 在 Steam 創意工坊訂閱本模組，等待下載完成。
+3. 打開本模組的工坊下載目錄。
+4. 雙擊執行「安裝.bat」，腳本會自動定位遊戲目錄並將外掛安裝到 BepInEx\plugins\NpcTalentSearch\。
+5. 重新啟動遊戲即可生效。
+
+【手動安裝流程】
+1. 完全退出遊戲。
+2. 在 Steam 遊戲庫右鍵《不問凡塵》→ 管理 → 瀏覽本機檔案，打開遊戲根目錄。
+3. 在遊戲根目錄的 BepInEx\plugins\ 下新建資料夾 NpcTalentSearch。
+4. 將工坊下載目錄中的 NpcTalentSearch.dll 複製到：
+   <遊戲目錄>\BepInEx\plugins\NpcTalentSearch\NpcTalentSearch.dll
+5. 啟動遊戲即可生效。
+
+【自訂設定（選用）】
+首次啟動遊戲後會自動產生設定檔（請先退出遊戲再修改）：
+<遊戲目錄>\BepInEx\config\com.local.buwenfanchen.npctalentsearch.cfg
+
+- ToggleHotkey = F7（開啟與關閉尋才介面的快捷鍵，可改為 F8、T 等，設為 None 可關閉快捷鍵）
+- PageSize = 25（每頁顯示的修士卡片數量，原生每列 5 張，建議設為 20、25、30 等 5 的倍數）
+- DefaultIncludeUnactivated = true（開啟尋才介面時「含未激活修士」的預設勾選狀態）
+- IncludePreviewOnlyTalents = false（是否顯示尚未實裝的佔位天賦項目）
+
+【更新與解除安裝】
+- 更新：Steam 更新工坊檔案後，退出遊戲重新雙擊「安裝.bat」（或重新覆蓋 NpcTalentSearch.dll）。
+- 解除安裝：退出遊戲後雙擊「卸載.bat」，或手動刪除 BepInEx\plugins\NpcTalentSearch\NpcTalentSearch.dll 及設定檔。
+
+【開源專案 / 原始碼】
+GitHub：https://github.com/jackykwandesign/worldapart-mod

@@ -44,7 +44,8 @@ Each mod lives under `mods/<mod-name>/` and is completely self-contained (`src/`
 ```text
 <repo-root>/
 ├── docs/
-│   └── MODDING_GUIDE.md
+│   ├── MODDING_GUIDE.md
+│   └── MOD_README_GUIDELINE.md
 ├── mods/
 │   └── <mod-name>/
 │       ├── src/
@@ -204,7 +205,7 @@ Check top-to-bottom for these four checkpoints:
   5. `【自訂設定（選用）】` — mark as optional; explain every `.cfg` key in one plain line (`Key = default（plain effect + concrete example）`).
   6. `【更新與解除安裝】` — update & uninstall steps.
   7. `【開源專案 / 原始碼】` — GitHub URL (plus Workshop URL in offline `使用說明.txt`).
-- **Keep user docs and dev docs separate:** Keep `workshop_description.txt` / `使用說明.txt` strictly player-facing; put technical notes, build/release commands, and Markdown-table `.cfg` parameter references in `mods/<mod-name>/README.md`.
+- **Keep user docs and dev docs separate:** Keep `workshop_description.txt` / `使用說明.txt` strictly player-facing; write each mod's developer-facing `mods/<mod-name>/README.md` following [MOD_README_GUIDELINE.md](MOD_README_GUIDELINE.md).
 
 ### Installer Package Layout
 Because Steam Workshop downloads BepInEx mods to `steamapps\workshop\content\4209920\<WorkshopID>\` rather than `BepInEx\plugins\`, package `workshop/` so subscribers have both one-click and manual install paths:
