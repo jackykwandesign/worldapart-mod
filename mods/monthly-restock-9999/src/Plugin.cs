@@ -16,7 +16,7 @@ namespace MonthlyRestock9999
     {
         public const string Guid = "com.local.buwenfanchen.monthlyrestock9999";
         public const string PluginName = "Monthly Shop Restock 9999";
-        public const string PluginVersion = "1.0.0";
+        public const string PluginVersion = "1.0.1";
 
         internal static ManualLogSource LogSource;
         internal static ConfigEntry<int> TargetCount;
@@ -168,18 +168,11 @@ namespace MonthlyRestock9999
         }
     }
 
-    [HarmonyPatch(typeof(NpcSupplyItem), "get_count")]
-    internal static class NpcSupplyItemCountPatch
-    {
-        [HarmonyPostfix]
-        private static void Postfix(NpcSupplyItem __instance, ref int __result)
-        {
-            if (Plugin.ShouldBoost(__instance, __result))
-            {
-                __result = Plugin.TargetCount.Value;
-            }
-        }
-    }
+    // NOTE: Do NOT hook NpcSupplyItem.get_count. In IL2CPP builds with MSVC /OPT:ICF,
+    // trivial field getters (`mov eax, [rcx+0x14]; ret`) are folded together across hundreds
+    // of unrelated types (including Enumerable.Range's iterator Current getter), so detouring
+    // get_count corrupts unrelated callers (e.g. UPFAlchemyPreparePanel.RefreshProtoInfo).
+    // Mutating _count_k__BackingField in the table/supply lifecycle hooks below is sufficient.
 
     [HarmonyPatch(typeof(NpcLogicManager), "CheckAndSupplyAll")]
     internal static class CheckAndSupplyAllPatch

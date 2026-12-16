@@ -11,7 +11,7 @@ Raises monthly NPC shop restock quantities to 9999 across existing saves and mod
 | **Game** | 不問凡塵 (WorldApart) (`WorldApart.exe`) |
 | **Steam AppID** | `4209920` |
 | **Plugin GUID** | `com.local.buwenfanchen.monthlyrestock9999` |
-| **Version** | `1.0.0` |
+| **Version** | `1.0.1` |
 | **Runtime** | BepInEx 6 (IL2CPP) / `.NET 6.0` |
 | **Prerequisites** | BepInEx 6 IL2CPP ([Workshop #3814675406](https://steamcommunity.com/sharedfiles/filedetails/?id=3814675406)) |
 | **Steam Workshop** | [Workshop #3855656764](https://steamcommunity.com/sharedfiles/filedetails/?id=3855656764) |
@@ -132,7 +132,7 @@ mods\monthly-restock-9999\workshop\卸載.bat
 - **Logs:** `<GameDir>\BepInEx\LogOutput.log` (plugin) and `%USERPROFILE%\AppData\LocalLow\Nuverse\WorldApart\Player.log` (Unity).
 
 **Verification Checklist:**
-- [ ] `Monthly Shop Restock 9999 v1.0.0 loaded (...)` appears in `LogOutput.log`.
+- [ ] `Monthly Shop Restock 9999 v1.0.1 loaded (...)` appears in `LogOutput.log`.
 - [ ] Zero `[Error]` entries mentioning `monthlyrestock9999` or `MonthlyRestock9999`.
 - [ ] Advancing one month in-game restocks NPC shop items to `TargetCount`.
 

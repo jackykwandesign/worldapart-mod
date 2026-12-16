@@ -43,5 +43,9 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3814675406
 - 更新：Steam 更新工坊檔案後，退出遊戲重新雙擊「安裝.bat」（或重新覆蓋 MonthlyRestock9999.dll）。
 - 解除安裝：退出遊戲後雙擊「卸載.bat」，或手動刪除 BepInEx\plugins\MonthlyRestock9999\MonthlyRestock9999.dll 及設定檔。
 
+【更新日誌】
+- v1.0.1：修復部分法寶無法正常煉器的問題。
+- v1.0.0：初次發布，將商店與 NPC 每月補貨數量提升至 9999。
+
 【開源專案 / 原始碼】
 GitHub：https://github.com/jackykwandesign/worldapart-mod
