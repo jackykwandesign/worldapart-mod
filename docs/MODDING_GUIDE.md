@@ -201,10 +201,11 @@ Check top-to-bottom for these four checkpoints:
   1. Title (`中文名稱 (English Name)`)
   2. `【功能說明】` — 1-line hook + concise bullets (1–2 lines max per feature).
   3. `【前置環境要求（必裝）】` — BepInEx 6 IL2CPP (`3814675406`).
-  4. `【自動安裝流程（推薦）】` & `【手動安裝流程】` — numbered copy-paste steps.
+  4. `【自動安裝流程（推薦）】` & `【手動安裝流程】` — numbered copy-paste steps; in `workshop_description.txt`, step 3 of `【自動安裝流程（推薦）】` must include the Workshop download path: `3. 打開本模組的工坊下載目錄（通常位於：Steam庫\steamapps\workshop\content\4209920\<PUBLISHED_FILE_ID>\）。`
   5. `【自訂設定（選用）】` — mark as optional; explain every `.cfg` key in one plain line (`Key = default（plain effect + concrete example）`).
   6. `【更新與解除安裝】` — update & uninstall steps.
-  7. `【開源專案 / 原始碼】` — GitHub URL (plus Workshop URL in offline `使用說明.txt`).
+  7. `【更新日誌】` *(recommended on updates after `v1.0.0`)* — newest version first (`- v1.0.1：...`), plain player-facing summary with no engineering jargon.
+  8. `【開源專案 / 原始碼】` — GitHub URL (plus Workshop URL in offline `使用說明.txt`).
 - **Keep user docs and dev docs separate:** Keep `workshop_description.txt` / `使用說明.txt` strictly player-facing; write each mod's developer-facing `mods/<mod-name>/README.md` following [MOD_README_GUIDELINE.md](MOD_README_GUIDELINE.md).
 
 ### Installer Package Layout
@@ -228,9 +229,15 @@ The in-game Workshop uploader only accepts native `mod.json` packs; upload `work
    - Builds the DLL, validates `workshop/` + `workshop\preview.jpg` (< 1 MB), generates `workshop.vdf` with `appid "4209920"`, `publishedfileid "0"`, and `visibility "2"` (Hidden for safe end-to-end testing).
    - Runs `steamcmd +login <SteamUser> +workshop_build_item workshop.vdf +quit`.
    - On success, saves non-sensitive defaults (`APP_ID`, `PUBLISHED_FILE_ID`, `STEAMCMD_PATH`, `GAME_DIR`, `VISIBILITY`, `PREVIEW_FILE`) to `mods\<mod-name>\.env`.
-2. **Workshop Page Setup:**
+2. **Post-Publish ID Backfill & Workshop Page Setup:**
+   - Once initial publish assigns `<PUBLISHED_FILE_ID>`, backfill it in all four places before going public:
+     - `workshop/workshop_description.txt`: set step 3 to `3. 打開本模組的工坊下載目錄（通常位於：Steam庫\steamapps\workshop\content\4209920\<PUBLISHED_FILE_ID>\）。`
+     - `workshop/使用說明.txt`: set `Steam 創意工坊：https://steamcommunity.com/sharedfiles/filedetails/?id=<PUBLISHED_FILE_ID>`.
+     - `mods/<mod-name>/README.md` & root `README.md`: link `[Workshop #<PUBLISHED_FILE_ID>](https://steamcommunity.com/sharedfiles/filedetails/?id=<PUBLISHED_FILE_ID>)`.
+     - Run `mods\<mod-name>\scripts\update.bat` to sync the updated `workshop_description.txt` and `使用說明.txt` to Steam Workshop.
    - Open `https://steamcommunity.com/sharedfiles/filedetails/?id=<PUBLISHED_FILE_ID>`, link **Required Items** → `3814675406` (BepInEx 6 IL2CPP), test subscribing + running `安裝.bat` from the Workshop download folder, then switch visibility to **Public (`0`)**.
 3. **Subsequent Updates (`mods\<mod-name>\scripts\update.bat` / `update.ps1`):**
+   - Add the new version entry at the top of `【更新日誌】` in `workshop/workshop_description.txt` (newest first).
    - Prefills defaults from `mods\<mod-name>\.env`, enforces a non-zero `publishedfileid` (never creates a duplicate Workshop item), rebuilds, syncs `workshop_description.txt` & `preview.jpg`, updates Steam Workshop, and writes any changed defaults back to `.env`.
 
 ---
